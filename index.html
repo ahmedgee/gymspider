@@ -2,12 +2,73 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="SpiderRecomp" />
+  <meta name="apple-mobile-web-app-title" content="Ramadan's workout" />
   <meta name="theme-color" content="#0F1115" id="meta-theme-color" />
-  <title>🕷️ Ahmed's Spider-Recomp Hub | 98kg Heavy Protocol</title>
+  <title>Ramadan's workout</title>
+
+  <!-- Spider Emoji Browser Favicon (Zero External Files) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕷️</text></svg>" />
+
+  <!-- iPhone Home Screen PNG Icon (Populated Synchronously via Offscreen 180x180 Canvas) -->
+  <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" />
+  <script>
+    (function generateAppleTouchIcon() {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Sleek #0F1115 Stealth Suit Background
+        var bgGrad = ctx.createRadialGradient(90, 90, 15, 90, 90, 130);
+        bgGrad.addColorStop(0, '#1B202B');
+        bgGrad.addColorStop(1, '#0F1115');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        // Subtle Crimson Spider-Web Radial Lines & Concentric Rings
+        ctx.save();
+        ctx.translate(90, 90);
+        ctx.strokeStyle = 'rgba(226, 54, 54, 0.28)';
+        ctx.lineWidth = 1.6;
+        for (var i = 0; i < 8; i++) {
+          var angle = (Math.PI * 2 * i) / 8;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(angle) * 84, Math.sin(angle) * 84);
+          ctx.stroke();
+        }
+        [34, 58, 78].forEach(function (r) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Bold Spider-Man Crimson Border Ring
+        ctx.strokeStyle = '#E23636';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(6, 6, 168, 168);
+
+        // Centered Spider Emoji
+        ctx.font = '96px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🕷️', 90, 95);
+
+        var link = document.getElementById('appleTouchIcon');
+        if (link) link.href = canvas.toDataURL('image/png');
+      } catch (e) {
+        // Silent fallback if canvas restricted
+      }
+    })();
+  </script>
+
   <style>
     /* ==========================================================================
        CSS VARIABLES: SPIDER-MAN ATHLETIC & STEALTH SUIT DARK/LIGHT SYSTEM
@@ -15,12 +76,12 @@
     :root {
       --crimson: #E23636;
       --crimson-hover: #C82828;
-      --crimson-glow: rgba(226, 54, 54, 0.24);
-      --crimson-soft: rgba(226, 54, 54, 0.12);
+      --crimson-glow: rgba(226, 54, 54, 0.16);
+      --crimson-soft: rgba(226, 54, 54, 0.13);
       --web-blue: #2563EB;
       --web-blue-hover: #1D4ED8;
       --web-blue-soft: rgba(37, 99, 235, 0.15);
-      --web-blue-glow: rgba(37, 99, 235, 0.28);
+      --web-blue-glow: rgba(37, 99, 235, 0.25);
       --emerald: #10B981;
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --amber: #F59E0B;
@@ -28,8 +89,8 @@
 
       --radius-xl: 18px;
       --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
+      --radius-md: 11px;
+      --radius-sm: 9px;
       --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -38,38 +99,38 @@
     html[data-theme="dark"] {
       --bg-app: #0F1115;
       --bg-card: #181B22;
-      --bg-elevated: #1F242D;
-      --bg-input: #12151B;
-      --bg-nav: rgba(24, 27, 34, 0.88);
-      --border: #2A303C;
-      --border-strong: #384152;
+      --bg-elevated: #222733;
+      --bg-input: #141820;
+      --bg-nav: rgba(24, 27, 34, 0.90);
+      --border: #2A303D;
+      --border-strong: #3A4356;
       --text-main: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
-      --web-pattern-stroke: rgba(255, 255, 255, 0.045);
+      --web-pattern-stroke: rgba(255, 255, 255, 0.05);
       --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-crimson: 0 4px 18px rgba(226, 54, 54, 0.32);
+      --shadow-crimson: 0 4px 18px rgba(226, 54, 54, 0.30);
     }
 
     /* LIGHT MODE (Crisp Slate & Spider-Man Red Accents) */
     html[data-theme="light"] {
-      --bg-app: #F1F5F9;
+      --bg-app: #F8FAFC;
       --bg-card: #FFFFFF;
-      --bg-elevated: #F8FAFC;
-      --bg-input: #F1F5F9;
-      --bg-nav: rgba(255, 255, 255, 0.90);
+      --bg-elevated: #F1F5F9;
+      --bg-input: #F8FAFC;
+      --bg-nav: rgba(255, 255, 255, 0.92);
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
       --text-main: #0F172A;
       --text-secondary: #334155;
       --text-muted: #64748B;
-      --web-pattern-stroke: rgba(15, 23, 42, 0.045);
+      --web-pattern-stroke: rgba(15, 23, 42, 0.05);
       --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --shadow-crimson: 0 4px 14px rgba(226, 54, 54, 0.25);
+      --shadow-crimson: 0 4px 14px rgba(226, 54, 54, 0.24);
     }
 
     /* ==========================================================================
-       RESET & BASE TYPOGRAPHY (iOS Auto-Zoom Safe >= 16px Inputs)
+       RESET, SAFE AREAS & iOS ERGONOMICS (Zero Zoom >= 16px, 44px+ Targets)
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -80,6 +141,7 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -88,22 +150,26 @@
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
+      min-height: 100dvh;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: calc(100px + env(safe-area-inset-bottom, 16px));
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
 
     @media (min-width: 900px) {
       body {
-        padding-bottom: 48px;
+        padding-bottom: 52px;
       }
     }
 
     button, input, select, textarea {
       font-family: inherit;
-      font-size: 16px; /* Prevents iOS Safari zoom on focus */
+      font-size: 16px; /* Strict >=16px stops iOS Safari auto-zoom on focus */
       color: var(--text-main);
+      touch-action: manipulation;
     }
 
     button {
@@ -112,74 +178,110 @@
       background: none;
     }
 
-    /* Container */
+    /* Prevent Flex/Grid Child Blowout on Compact 320px-430px iPhones */
+    .hero-grid > *,
+    .macro-grid > *,
+    .food-layout > *,
+    .exercises-grid > *,
+    .logger-row-grid > *,
+    .dual-inputs > *,
+    .scorecard-grid > *,
+    .audit-grid > * {
+      min-width: 0;
+    }
+
     .app-shell {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 12px 14px 28px;
     }
 
     @media (min-width: 768px) {
       .app-shell {
-        padding: 24px 28px 40px;
+        padding: 24px 28px 44px;
       }
     }
 
     /* ==========================================================================
-       TOP BAR & SPIDER-MAN HEADER SNAPSHOT CARD
+       PERSONALIZED TOP BAR: "Ramadan's workout" / "to make Shahenda proud"
        ========================================================================== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .brand-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--crimson), #991B1B);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 23px;
       box-shadow: var(--shadow-crimson);
       flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
+    /* Verbatim Casing Preserved (No text-transform uppercase) */
     .brand-text h1 {
-      font-size: 1.15rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.18;
+      text-transform: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand-text p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
+    .brand-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: none;
+      margin-top: 2px;
+    }
+
+    .brand-subtitle .heart-accent {
+      color: var(--crimson);
+      font-size: 0.84rem;
     }
 
     .theme-btn {
+      min-height: 44px;
+      min-width: 44px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       box-shadow: var(--shadow-card);
+      flex-shrink: 0;
       transition: transform var(--transition), border-color var(--transition);
     }
 
@@ -191,14 +293,16 @@
       transform: scale(0.96);
     }
 
-    /* Hero Recomp Header Card */
+    /* ==========================================================================
+       HERO RECOMPOSITION HEADER SNAPSHOT
+       ========================================================================== */
     .hero-card {
       position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-top: 3px solid var(--crimson);
       border-radius: var(--radius-xl);
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-card);
       overflow: hidden;
@@ -212,8 +316,8 @@
 
     .hero-web-svg {
       position: absolute;
-      top: -20px;
-      right: -20px;
+      top: -18px;
+      right: -18px;
       width: 220px;
       height: 220px;
       pointer-events: none;
@@ -225,14 +329,14 @@
       z-index: 1;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 920px) {
       .hero-grid {
-        grid-template-columns: 1.35fr 1.15fr 0.75fr;
-        align-items: center;
-        gap: 20px;
+        grid-template-columns: 1.3fr 1.25fr 0.72fr;
+        align-items: stretch;
+        gap: 16px;
       }
     }
 
@@ -241,12 +345,15 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .stat-eyebrow {
       font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       font-weight: 700;
       display: flex;
@@ -264,10 +371,14 @@
     }
 
     .baseline-pill {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 0.84rem;
       color: var(--text-muted);
       background: var(--bg-input);
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       font-weight: 600;
@@ -282,7 +393,7 @@
       align-items: center;
       gap: 6px;
       flex: 1;
-      min-width: 175px;
+      min-width: 170px;
     }
 
     .weight-input-wrap {
@@ -294,12 +405,13 @@
 
     .weight-input-wrap input {
       width: 100%;
+      min-height: 44px;
       background: var(--bg-input);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 7px 34px 7px 10px;
+      padding: 8px 34px 8px 11px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 16px;
       color: var(--text-main);
       outline: none;
       transition: border-color var(--transition);
@@ -311,7 +423,7 @@
 
     .weight-unit {
       position: absolute;
-      right: 9px;
+      right: 10px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -319,15 +431,21 @@
     }
 
     .btn-crimson-sm {
+      min-height: 44px;
+      min-width: 56px;
       background: var(--crimson);
       color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 15px;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-crimson);
       transition: background var(--transition), transform var(--transition);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-crimson-sm:hover {
@@ -344,31 +462,38 @@
       gap: 4px;
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--emerald-soft);
       color: var(--emerald);
     }
 
-    /* Progress Bar Styles */
+    /* Dual Progress Bars inside Header Snapshot */
+    .dual-bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 7px;
-      font-size: 0.86rem;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
     .progress-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--bg-input);
       border-radius: 999px;
       overflow: hidden;
@@ -391,7 +516,6 @@
       background: linear-gradient(90deg, var(--emerald), #34D399);
     }
 
-    /* PR Counter Box */
     .pr-counter-box {
       display: flex;
       align-items: center;
@@ -404,21 +528,22 @@
     }
 
     .pr-count-num {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--text-main);
       line-height: 1.1;
     }
 
     .pr-count-label {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .pr-icon-orb {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -430,7 +555,7 @@
     }
 
     /* ==========================================================================
-       NAVIGATION: DESKTOP PILL BAR + MOBILE FIXED BOTTOM GLASS TAB BAR
+       NAVIGATION: DESKTOP PILL BAR + MOBILE SAFE-AREA BOTTOM TAB BAR
        ========================================================================== */
     .desktop-nav {
       display: none;
@@ -451,7 +576,8 @@
     }
 
     .desktop-tab-btn {
-      padding: 11px 16px;
+      min-height: 46px;
+      padding: 10px 16px;
       border-radius: var(--radius-md);
       font-size: 0.92rem;
       font-weight: 700;
@@ -474,20 +600,19 @@
       box-shadow: var(--shadow-crimson);
     }
 
-    /* Mobile Fixed Bottom Navigation */
     .mobile-bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 90;
+      z-index: 95;
       background: var(--bg-nav);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 8px));
+      padding: 6px calc(8px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 8px)) calc(8px + env(safe-area-inset-left, 0px));
     }
 
     @media (min-width: 900px) {
@@ -497,21 +622,22 @@
     }
 
     .mobile-tab-btn {
+      min-height: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 6px 4px;
+      padding: 5px 4px;
       border-radius: var(--radius-md);
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       transition: all var(--transition);
     }
 
     .mobile-tab-btn .nav-emoji {
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       line-height: 1;
     }
 
@@ -520,7 +646,6 @@
       background: var(--crimson-soft);
     }
 
-    /* Tab Views */
     .tab-section {
       display: none;
       animation: fadeSlide 0.22s ease;
@@ -536,7 +661,7 @@
     }
 
     /* ==========================================================================
-       COMMON CARDS, BADGES & AUDIT PILLS
+       CARDS, BADGES & SHARED COMPONENTS
        ========================================================================== */
     .card {
       background: var(--bg-card);
@@ -563,11 +688,12 @@
     }
 
     .section-title {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -579,7 +705,7 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .badge-keep {
@@ -611,7 +737,7 @@
     }
 
     /* ==========================================================================
-       TAB 1: FOOD & NUTRITION SECTION
+       TAB 1: FOOD, HYDRATION HUB & WATER REMINDER DRAWER
        ========================================================================== */
     .macro-grid {
       display: grid;
@@ -635,7 +761,7 @@
     }
 
     .macro-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -644,18 +770,18 @@
     }
 
     .macro-val {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin-bottom: 8px;
     }
 
     .macro-val span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    /* Protein Boost Toggle Banner */
+    /* 98kg Heavy-Lift Protein Fine-Tune Banner */
     .protein-tune-banner {
       display: flex;
       align-items: center;
@@ -666,7 +792,7 @@
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--amber);
       border-radius: var(--radius-lg);
-      padding: 12px 15px;
+      padding: 13px 15px;
       margin-bottom: 16px;
     }
 
@@ -676,23 +802,25 @@
     }
 
     .tune-info h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
     .tune-info p {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
     }
 
     .switch-btn {
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 800;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
@@ -706,7 +834,6 @@
       color: var(--amber);
     }
 
-    /* Meals Layout */
     .food-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -715,11 +842,115 @@
 
     @media (min-width: 960px) {
       .food-layout {
-        grid-template-columns: 1.65fr 1fr;
+        grid-template-columns: 1.58fr 1fr;
         align-items: start;
       }
     }
 
+    /* Hydration Hub Card */
+    .hydration-card {
+      border-top: 3px solid var(--web-blue);
+    }
+
+    .water-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .water-liters {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #60A5FA;
+    }
+
+    html[data-theme="light"] .water-liters {
+      color: var(--web-blue);
+    }
+
+    .bottle-indicators {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+
+    .bottle-pip {
+      height: 18px;
+      border-radius: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .bottle-pip.filled {
+      background: linear-gradient(180deg, #60A5FA, var(--web-blue));
+      border-color: var(--web-blue);
+      box-shadow: 0 0 8px var(--web-blue-glow);
+    }
+
+    .water-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-water {
+      min-height: 46px;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: var(--web-blue-soft);
+      color: #60A5FA;
+      border: 1px solid rgba(37, 99, 235, 0.32);
+      transition: all var(--transition);
+    }
+
+    html[data-theme="light"] .btn-water {
+      color: var(--web-blue);
+    }
+
+    .btn-water:active {
+      transform: scale(0.96);
+    }
+
+    .btn-water.minus {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-water-reminder-trigger {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--web-blue), #1E40AF);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px var(--web-blue-glow);
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .btn-water-reminder-trigger:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-water-reminder-trigger:active {
+      transform: scale(0.97);
+    }
+
+    /* Meal Cards */
     .meals-list {
       display: flex;
       flex-direction: column;
@@ -743,14 +974,14 @@
 
     .meal-card.completed {
       border-color: var(--emerald);
-      background: linear-gradient(0deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.05)), var(--bg-card);
+      background: linear-gradient(0deg, rgba(16, 185, 129, 0.06), rgba(16, 185, 129, 0.06)), var(--bg-card);
     }
 
     .meal-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
@@ -758,18 +989,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .custom-check {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: 2px solid var(--border-strong);
       background: var(--bg-input);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 900;
       color: transparent;
       flex-shrink: 0;
@@ -783,14 +1015,14 @@
     }
 
     .meal-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       line-height: 1.25;
     }
 
     .meal-card.completed .meal-title {
       text-decoration: line-through;
-      opacity: 0.78;
+      opacity: 0.76;
     }
 
     .meal-subtitle {
@@ -800,25 +1032,32 @@
     }
 
     .meal-kcal-badge {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--crimson-soft);
       color: var(--crimson);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .meal-items {
       list-style: none;
-      margin: 8px 0 10px 40px;
+      margin: 8px 0 10px 44px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
+    @media (max-width: 390px) {
+      .meal-items, .meal-footer {
+        margin-left: 8px !important;
+      }
+    }
+
     .meal-items li {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-secondary);
       position: relative;
       padding-left: 13px;
@@ -832,8 +1071,13 @@
       font-weight: 900;
     }
 
+    .meal-items li.boost-highlight {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
     .meal-footer {
-      margin-left: 40px;
+      margin-left: 44px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -850,62 +1094,13 @@
     }
 
     .meal-swap-note {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-style: italic;
     }
 
-    /* Hydration & Habits Sidebar */
-    .water-display {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .water-liters {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #60A5FA;
-    }
-
-    html[data-theme="light"] .water-liters {
-      color: var(--web-blue);
-    }
-
-    .water-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.8fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-water {
-      padding: 10px;
-      border-radius: var(--radius-md);
-      font-weight: 800;
-      font-size: 0.86rem;
-      background: var(--web-blue-soft);
-      color: #60A5FA;
-      border: 1px solid rgba(37, 99, 235, 0.3);
-      transition: all var(--transition);
-    }
-
-    html[data-theme="light"] .btn-water {
-      color: var(--web-blue);
-    }
-
-    .btn-water:active {
-      transform: scale(0.96);
-    }
-
-    .btn-water.minus {
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
     .habit-row {
+      min-height: 52px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -915,6 +1110,7 @@
       border-radius: var(--radius-md);
       margin-top: 10px;
       cursor: pointer;
+      user-select: none;
       transition: border-color var(--transition);
     }
 
@@ -930,11 +1126,12 @@
 
     .notes-textarea {
       width: 100%;
-      min-height: 105px;
+      min-height: 108px;
       background: var(--bg-input);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 11px 13px;
+      font-size: 16px;
       color: var(--text-main);
       resize: vertical;
       outline: none;
@@ -948,6 +1145,7 @@
 
     .btn-reset-day {
       width: 100%;
+      min-height: 48px;
       padding: 12px 16px;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
@@ -968,79 +1166,8 @@
     }
 
     /* ==========================================================================
-       TAB 2: HEAVY GYM & WORKOUTS SECTION
+       TAB 2: HEAVY GYM & WORKOUTS + DOCKED REST TIMER
        ========================================================================== */
-    .timer-sticky-bar {
-      position: sticky;
-      top: 8px;
-      z-index: 45;
-      background: var(--bg-nav);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .timer-Sticky-done {
-      border-color: var(--emerald);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
-    }
-
-    .timer-readout {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .timer-clock {
-      font-size: 1.3rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      min-width: 64px;
-      color: var(--text-main);
-    }
-
-    .timer-clock.running {
-      color: var(--crimson);
-    }
-
-    .timer-clock.finished {
-      color: var(--emerald);
-    }
-
-    .timer-presets {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .btn-timer {
-      padding: 7px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-main);
-      transition: all var(--transition);
-    }
-
-    .btn-timer:hover, .btn-timer.active-preset {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #FFFFFF;
-    }
-
-    /* Day Selector Pills */
     .day-tabs-scroll {
       display: flex;
       gap: 8px;
@@ -1048,6 +1175,7 @@
       padding-bottom: 6px;
       margin-bottom: 14px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .day-tabs-scroll::-webkit-scrollbar {
@@ -1055,11 +1183,12 @@
     }
 
     .day-pill {
-      padding: 10px 15px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -1074,17 +1203,17 @@
       box-shadow: var(--shadow-crimson);
     }
 
-    /* Overload Collapsible Details */
     details.overload-banner {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--web-blue);
       border-radius: var(--radius-lg);
-      padding: 11px 15px;
+      padding: 12px 15px;
       margin-bottom: 16px;
     }
 
     details.overload-banner summary {
+      min-height: 32px;
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
@@ -1092,6 +1221,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     details.overload-banner summary::-webkit-details-marker {
@@ -1105,10 +1235,9 @@
       font-size: 0.83rem;
       color: var(--text-secondary);
       display: grid;
-      gap: 6px;
+      gap: 7px;
     }
 
-    /* Exercise Cards */
     .exercises-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1125,13 +1254,13 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color var(--transition), transform 0.2s ease;
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     .exercise-card.pr-flash {
@@ -1143,30 +1272,25 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .ex-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: var(--crimson-soft);
       color: var(--crimson);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 900;
       flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .ex-title-wrap {
-      flex: 1;
     }
 
     .ex-name {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       line-height: 1.25;
     }
@@ -1195,43 +1319,48 @@
     }
 
     .ex-cue {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.81rem;
+      color: var(--text-secondary);
       background: var(--bg-elevated);
       padding: 8px 11px;
       border-radius: var(--radius-md);
       border-left: 3px solid var(--crimson);
     }
 
-    /* Weight & PR Inputs Grid */
     .lift-logger-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 11px;
     }
 
     .logger-row-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 8px;
       margin-bottom: 10px;
+    }
+
+    @media (min-width: 380px) {
+      .logger-row-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
     }
 
     .logger-group {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 8px 10px;
+      padding: 8px 9px;
     }
 
     .logger-group.pr-box {
       border-color: rgba(37, 99, 235, 0.4);
-      background: linear-gradient(0deg, rgba(37, 99, 235, 0.05), rgba(37, 99, 235, 0.05)), var(--bg-card);
+      background: linear-gradient(0deg, rgba(37, 99, 235, 0.06), rgba(37, 99, 235, 0.06)), var(--bg-card);
     }
 
     .logger-group-label {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1252,7 +1381,7 @@
 
     .dual-inputs {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 1.25fr 0.85fr;
       gap: 6px;
     }
 
@@ -1262,12 +1391,13 @@
 
     .mini-field input {
       width: 100%;
+      min-height: 44px;
       background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 7px 24px 7px 8px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 23px 8px 8px;
       font-weight: 800;
-      font-size: 16px; /* Strict >=16px so iPhone Safari never zooms */
+      font-size: 16px;
       color: var(--text-main);
       outline: none;
     }
@@ -1291,28 +1421,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .last-log-text {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      flex: 1;
+    .quick-rest-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-ex-rest {
+      min-height: 38px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .btn-ex-rest:active {
+      background: var(--crimson);
+      color: #FFFFFF;
     }
 
     .btn-log-set {
+      min-height: 44px;
       background: var(--crimson);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       padding: 9px 14px;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-crimson);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       transition: all var(--transition);
+      margin-left: auto;
     }
 
     .btn-log-set:hover {
@@ -1323,8 +1472,97 @@
       transform: scale(0.96);
     }
 
+    .last-log-text {
+      width: 100%;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Sticky Docked One-Handed Rest Timer (Above Mobile Bottom Nav) */
+    .timer-dock {
+      position: sticky;
+      bottom: calc(68px + env(safe-area-inset-bottom, 8px));
+      z-index: 80;
+      background: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 10px 13px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (min-width: 900px) {
+      .timer-dock {
+        bottom: 18px;
+      }
+    }
+
+    .timer-dock.timer-finished {
+      border-color: var(--emerald);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.4);
+    }
+
+    .timer-readout {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .timer-clock {
+      font-size: 1.28rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      min-width: 62px;
+    }
+
+    .timer-clock.running {
+      color: var(--crimson);
+    }
+
+    .timer-clock.finished {
+      color: var(--emerald);
+    }
+
+    .timer-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-timer {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      transition: all var(--transition);
+    }
+
+    .btn-timer:hover {
+      border-color: var(--crimson);
+    }
+
+    .btn-timer:active {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
     /* ==========================================================================
-       TAB 3: VISUAL PROGRESS, INBODY SCORECARD & SVG CHARTS
+       TAB 3: INBODY SCORECARD, SEGMENTAL BARS & SVG CHARTS
        ========================================================================== */
     .scorecard-grid {
       display: grid;
@@ -1332,9 +1570,9 @@
       gap: 10px;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .scorecard-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 12px;
       }
     }
@@ -1347,7 +1585,7 @@
     }
 
     .score-item .label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -1355,22 +1593,56 @@
     }
 
     .score-item .val {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 900;
     }
 
     .score-item .target {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--emerald);
       font-weight: 700;
       margin-top: 3px;
+    }
+
+    .segmental-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .segmental-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .seg-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+    }
+
+    .seg-row.priority-lag {
+      border-color: rgba(226, 54, 54, 0.45);
+    }
+
+    .seg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
     .audit-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     @media (min-width: 860px) {
@@ -1408,11 +1680,13 @@
 
     .chart-select {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
+      min-height: 44px;
       background: var(--bg-input);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 9px 12px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-main);
       outline: none;
@@ -1426,61 +1700,37 @@
     }
 
     .weight-chip {
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
     .weight-chip button {
+      min-width: 24px;
+      min-height: 24px;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       font-weight: 900;
-      line-height: 1;
-    }
-
-    .weight-chip button:hover {
-      color: var(--crimson);
-    }
-
-    /* Compound Bar Comparison */
-    .compound-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .comp-bar-row {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 13px;
-    }
-
-    .comp-bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.83rem;
-      font-weight: 800;
-      margin-bottom: 6px;
     }
 
     /* ==========================================================================
-       TAB 4: ONE-TAP AI PROMPT EXPORT & PORTABILITY
+       TAB 4: AI PROMPT EXPORT & BACKUP HUB
        ========================================================================== */
     .btn-hero-export {
       width: 100%;
-      padding: 16px 20px;
+      min-height: 54px;
+      padding: 15px 20px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, var(--crimson), #B91C1C);
       color: #FFFFFF;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -1489,10 +1739,6 @@
       box-shadow: var(--shadow-crimson);
       transition: transform var(--transition), filter var(--transition);
       margin-bottom: 14px;
-    }
-
-    .btn-hero-export:hover {
-      filter: brightness(1.06);
     }
 
     .btn-hero-export:active {
@@ -1507,7 +1753,7 @@
       border-radius: var(--radius-lg);
       padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 16px;
       color: var(--text-secondary);
       resize: vertical;
       outline: none;
@@ -1527,12 +1773,13 @@
     }
 
     .btn-utility {
+      min-height: 48px;
       padding: 12px 15px;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
       border: 1.5px solid var(--border-strong);
       color: var(--text-main);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -1546,14 +1793,14 @@
     }
 
     /* ==========================================================================
-       CUSTOM MODAL & TOAST NOTIFICATION (Zero alert() / confirm())
+       KEYBOARD-SAFE MODALS / WATER REMINDER DRAWER & TOASTS
        ========================================================================== */
     .toast-container {
       position: fixed;
-      top: calc(16px + env(safe-area-inset-top, 0px));
-      right: 16px;
-      left: 16px;
-      z-index: 200;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: 14px;
+      left: 14px;
+      z-index: 220;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1567,12 +1814,14 @@
       color: var(--text-main);
       padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 94vw;
+      text-align: center;
       animation: toastPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -1590,13 +1839,21 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 150;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
+      z-index: 160;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 18px;
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
     }
 
     .modal-backdrop.open {
@@ -1607,37 +1864,164 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-xl);
-      max-width: 400px;
+      max-width: 500px;
       width: 100%;
+      max-height: calc(88dvh - env(safe-area-inset-top, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
-    .modal-box h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 8px;
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .modal-box p {
-      font-size: 0.88rem;
+    .modal-close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 900;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 360px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-block label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .field-block input,
+    .field-block select {
+      width: 100%;
+      min-height: 46px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .field-block input:focus,
+    .field-block select:focus {
+      border-color: var(--web-blue);
+    }
+
+    .schedule-preview-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .slot-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .slot-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--web-blue-soft);
+      color: #60A5FA;
+      border: 1px solid rgba(37, 99, 235, 0.28);
+    }
+
+    html[data-theme="light"] .slot-chip {
+      color: var(--web-blue);
+    }
+
+    .reminder-export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-ics-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--web-blue), #1D4ED8);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px var(--web-blue-glow);
+    }
+
+    .reminder-secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 440px) {
+      .reminder-secondary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-ghost {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-    }
-
-    .btn-ghost {
-      padding: 9px 15px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.86rem;
+      margin-top: 16px;
     }
   </style>
 </head>
@@ -1646,11 +2030,16 @@
   <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container"></div>
 
-  <!-- Custom Confirmation Modal (No browser confirm/alert) -->
-  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <!-- Reset Day Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
-      <h3 id="modal-title">🔄 Reset Today's Nutrition Log?</h3>
-      <p id="modal-desc">This clears today's checked meals, water intake, and daily habits for a fresh start. Your bodyweight logs and gym lifting PRs stay completely safe.</p>
+      <div class="modal-header-row">
+        <h3 id="modal-title" style="font-size:1.06rem; font-weight:800;">🔄 Reset Today's Nutrition Log?</h3>
+        <button class="modal-close-btn" id="modal-close-x" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-secondary);">
+        This resets today's checked meals, water counter, and daily habits for a clean day. Your bodyweight history, diet notes, and all heavy gym lifting PRs remain untouched.
+      </p>
       <div class="modal-actions">
         <button class="btn-ghost" id="modal-cancel">Cancel</button>
         <button class="btn-crimson-sm" id="modal-confirm">Reset Today</button>
@@ -1658,14 +2047,97 @@
     </div>
   </div>
 
+  <!-- NEW: Smart iPhone Water Reminder Drawer / Modal -->
+  <div class="modal-backdrop" id="water-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="water-modal-title">
+    <div class="modal-box">
+      <div class="modal-header-row">
+        <h3 id="water-modal-title" style="font-size:1.08rem; font-weight:800;">💧 Smart iPhone Water Reminder</h3>
+        <button class="modal-close-btn" id="water-modal-close" aria-label="Close Water Reminder Drawer">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+        Customize your daily hydration schedule to hit your <strong>4.0 L</strong> target and add recurring pop-up notifications straight to your iPhone in one tap.
+      </p>
+
+      <div class="form-grid-2">
+        <div class="field-block">
+          <label for="wr-start">Wake-Up / Start</label>
+          <input type="time" id="wr-start" value="09:00" />
+        </div>
+        <div class="field-block">
+          <label for="wr-end">End Time</label>
+          <input type="time" id="wr-end" value="21:00" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-block">
+          <label for="wr-interval">Reminder Interval</label>
+          <select id="wr-interval">
+            <option value="60">Every 1 hour (60m)</option>
+            <option value="90" selected>Every 90 min (1.5h)</option>
+            <option value="120">Every 2 hours (120m)</option>
+            <option value="180">Every 3 hours (180m)</option>
+          </select>
+        </div>
+        <div class="field-block">
+          <label for="wr-amount">Water / Slot (ml)</label>
+          <input type="number" id="wr-amount" inputmode="numeric" min="100" max="1500" step="50" value="450" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+        <button class="btn-ghost" id="wr-auto-calc" style="min-height:38px; padding:6px 11px; font-size:0.77rem;">
+          ⚡ Auto-Fit to 4,000 ml Goal
+        </button>
+        <span id="wr-summary-badge" class="badge badge-blue">9 slots • 4,050 ml/day</span>
+      </div>
+
+      <!-- Live Daily Schedule Preview -->
+      <div class="schedule-preview-box">
+        <div style="font-size:0.76rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em;">
+          📅 Daily Pop-Up Alert Times
+        </div>
+        <div class="slot-chips-wrap" id="wr-slots-preview"></div>
+      </div>
+
+      <!-- One-Tap iOS WebKit & Reminders Export Stack -->
+      <div class="reminder-export-stack">
+        <button class="btn-ics-primary" id="btn-export-ics-direct">
+          <span>📲</span>
+          <span>Add Alerts to iPhone Calendar (.ics)</span>
+        </button>
+
+        <div class="reminder-secondary-grid">
+          <button class="btn-ghost" id="btn-share-ics-file">
+            <span>📤</span>
+            <span>Share / Save .ics File</span>
+          </button>
+          <button class="btn-ghost" id="btn-copy-reminders-list">
+            <span>📋</span>
+            <span>Copy for Reminders</span>
+          </button>
+        </div>
+
+        <a href="x-apple-reminderkit://" class="btn-ghost" style="font-size:0.8rem; color:var(--text-secondary);">
+          <span>🍎</span>
+          <span>Open iPhone Reminders App (Paste Checklist)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
-    <!-- Top Brand & Theme Switcher -->
+    <!-- Personalized Top Brand Header & Theme Toggle -->
     <header class="topbar">
       <div class="brand-title">
         <div class="brand-logo" aria-hidden="true">🕷️</div>
         <div class="brand-text">
-          <h1>SPIDER-RECOMP HUB</h1>
-          <p>Ahmed Ramadan • 98 kg Heavy Strength & Cut Protocol</p>
+          <h1>Ramadan's workout</h1>
+          <p class="brand-subtitle">
+            <span>🕷️</span>
+            <span>to make Shahenda proud</span>
+            <span class="heart-accent" aria-hidden="true">❤️</span>
+          </p>
         </div>
       </div>
       <button class="theme-btn" id="theme-toggle-btn" aria-label="Toggle Light and Stealth Dark Mode">
@@ -1674,9 +2146,8 @@
       </button>
     </header>
 
-    <!-- Editable Body Recomposition Header Snapshot -->
+    <!-- Persistent Body Recomposition Header Snapshot -->
     <section class="hero-card" aria-label="Body Recomposition Snapshot">
-      <!-- Ultra-Subtle Geometric Spider-Web SVG Accent -->
       <svg class="hero-web-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g stroke="var(--web-pattern-stroke)" stroke-width="1.2">
           <line x1="200" y1="0" x2="0" y2="200" />
@@ -1692,20 +2163,20 @@
       </svg>
 
       <div class="hero-grid">
-        <!-- Weight Baseline -> Live Logger -->
+        <!-- 104.4 kg Baseline -> Editable Live Weight -->
         <div class="hero-stat-box">
           <div class="stat-eyebrow">
-            <span>🕸️ InBody Recomp Status</span>
+            <span>🕸️ InBody Recomp Progress</span>
             <span class="delta-badge" id="header-weight-delta">🔥 -6.4 kg</span>
           </div>
           <div class="weight-flow">
-            <div class="baseline-pill" title="Oct 27, 2026 InBody 770 Scan (42.1% PBF, 34.0kg SMM)">
+            <div class="baseline-pill" title="Oct 27, 2026 InBody 770 Scan (104.4 kg, 42.1% PBF, 34.0 kg SMM)">
               Start: <strong>104.4 kg</strong>
             </div>
             <span style="color: var(--text-muted); font-weight: 800;">→</span>
             <div class="weight-input-group">
               <div class="weight-input-wrap">
-                <input type="number" id="current-weight-input" inputmode="decimal" step="0.1" min="50" max="200" value="98.0" aria-label="Current Bodyweight in kg" />
+                <input type="number" id="current-weight-input" inputmode="decimal" step="0.1" min="45" max="220" value="98.0" aria-label="Current Bodyweight in kg" />
                 <span class="weight-unit">kg</span>
               </div>
               <button class="btn-crimson-sm" id="btn-log-weight">Log</button>
@@ -1713,18 +2184,27 @@
           </div>
         </div>
 
-        <!-- Today's Meal & Calorie Progress -->
+        <!-- Today's Nutrition & Hydration Progress Bars -->
         <div class="hero-stat-box">
-          <div class="stat-eyebrow">
-            <span>🥩 Today's Fuel Progress</span>
-            <span class="progress-sub" id="header-water-pill">💧 0.0 / 4.0 L</span>
-          </div>
-          <div class="progress-meta">
-            <span id="header-meals-text">0 / 6 Meals</span>
-            <span class="progress-sub" id="header-kcal-text">0 / 2,336 kcal</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="header-meal-bar"></div>
+          <div class="dual-bars-stack">
+            <div>
+              <div class="progress-meta">
+                <span id="header-meals-text">🥩 0 / 6 Meals</span>
+                <span class="progress-sub" id="header-kcal-text">0 / 2,336 kcal • 0g P</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="header-meal-bar"></div>
+              </div>
+            </div>
+            <div>
+              <div class="progress-meta">
+                <span>💧 Hydration</span>
+                <span class="progress-sub" id="header-water-pill">0.00 / 4.00 L</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" id="header-water-bar"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1732,23 +2212,23 @@
         <div class="pr-counter-box">
           <div>
             <div class="pr-count-num" id="header-pr-count">0</div>
-            <div class="pr-count-label">🔥 Total PRs Logged</div>
+            <div class="pr-count-label">💪 PRs Hit</div>
           </div>
-          <div class="pr-icon-orb" aria-hidden="true">💪</div>
+          <div class="pr-icon-orb" aria-hidden="true">🕷️</div>
         </div>
       </div>
     </section>
 
     <!-- Desktop Navigation Pill Bar -->
     <nav class="desktop-nav" aria-label="Main Navigation">
-      <button class="desktop-tab-btn active" data-tab="food"><span>🥩</span> Food & Fuel</button>
-      <button class="desktop-tab-btn" data-tab="gym"><span>🕷️</span> Heavy Gym</button>
-      <button class="desktop-tab-btn" data-tab="progress"><span>🕸️</span> Progress & InBody</button>
+      <button class="desktop-tab-btn active" data-tab="food"><span>🥩</span> Food</button>
+      <button class="desktop-tab-btn" data-tab="gym"><span>🕷️</span> Gym</button>
+      <button class="desktop-tab-btn" data-tab="progress"><span>🕸️</span> Progress</button>
       <button class="desktop-tab-btn" data-tab="export"><span>🔥</span> AI Export</button>
     </nav>
 
     <!-- ========================================================================
-         TAB 1: FOOD & NUTRITION SECTION
+         TAB 1: FOOD, HYDRATION & WATER REMINDER
          ======================================================================== -->
     <main id="tab-food" class="tab-section active">
       <!-- Live Macro Summary Strip -->
@@ -1775,57 +2255,69 @@
         </div>
       </div>
 
-      <!-- Optional 98kg Heavy-Lift Protein Fine-Tune Toggle -->
+      <!-- 98 kg Heavy-Lift Protein Fine-Tune Toggle -->
       <div class="protein-tune-banner">
         <div class="tune-info">
-          <h4><span class="badge badge-tune">⚡ 98kg Fine-Tune</span> Heavy-Lift Protein Upgrade (+23g P → 190g P)</h4>
-          <p>Keep your winning 2,336 kcal foundation intact! Toggle on heavy training days to swap Meal 5's carb snack for 170g Light Greek Yogurt or 1 scoop Whey Isolate in water (~130–160 kcal, +23g Protein) to protect lean mass at 98 kg.</p>
+          <h4>
+            <span class="badge badge-tune">⚡ 98 kg Fine-Tune</span>
+            <span>Heavy-Lift Protein Fine-Tune (~192g P / ~2,360 kcal)</span>
+          </h4>
+          <p>Preserves your winning 6-meal structure while highlighting +50g cooked chicken in Meal 2 (150g → 200g) and swapping/adding 150g High-Protein Greek Yogurt or Cottage Cheese at Dinner to maximize lean muscle growth under heavy loads.</p>
         </div>
-        <button class="switch-btn" id="protein-boost-btn">Activate 190g P Mode</button>
+        <button class="switch-btn" id="protein-boost-btn">Activate ~192g P Mode</button>
       </div>
 
       <div class="food-layout">
-        <!-- 6 Interactive Daily Meal Cards -->
+        <!-- Left Column: 6 Interactive Meal Cards -->
         <div>
           <div class="section-header">
             <h2 class="section-title">🥩 Daily 6-Meal Plan <span class="badge badge-keep">Keep Doing</span></h2>
-            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Tap any card to check off</span>
+            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Tap card to check off</span>
           </div>
           <div class="meals-list" id="meals-container"></div>
         </div>
 
-        <!-- Hydration, Daily Standards & Notes Sidebar -->
+        <!-- Right Column: Hydration Hub + Water Reminder + Habits + Notes -->
         <div>
-          <!-- Water Tracker -->
-          <div class="card">
-            <div class="section-header" style="margin-bottom: 8px;">
-              <h3 class="section-title">💧 Hydration Counter</h3>
-              <span class="badge badge-blue">4.0 L Minimum</span>
+          <!-- Hydration Hub Card -->
+          <div class="card hydration-card">
+            <div class="section-header" style="margin-bottom: 6px;">
+              <h3 class="section-title">💧 Hydration Hub</h3>
+              <span class="badge badge-blue">4.0 L Daily Goal</span>
             </div>
             <div class="water-display">
-              <div class="water-liters"><span id="water-liters-val">0.00</span> L</div>
+              <div class="water-liters"><span id="water-liters-val">0.00</span> L <span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">/ 4.00 L</span></div>
               <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;"><span id="water-ml-val">0</span> / 4,000 ml</div>
             </div>
-            <div class="progress-track" style="height: 12px;">
+            <div class="progress-track" style="height: 11px;">
               <div class="progress-fill blue" id="water-bar"></div>
             </div>
+            <!-- 8 x 500ml Visual Bottle Indicators -->
+            <div class="bottle-indicators" id="bottle-pips" aria-label="8 x 500ml Water Bottles Indicator"></div>
+
             <div class="water-btns">
               <button class="btn-water" data-water="250">+250 ml</button>
               <button class="btn-water" data-water="500">+500 ml</button>
               <button class="btn-water minus" data-water="-250">-250 ml</button>
             </div>
+
+            <!-- Prominent Smart Water Reminder Trigger -->
+            <button class="btn-water-reminder-trigger" id="btn-open-water-reminder">
+              <span>💧</span>
+              <span>Water Reminder </span>
+            </button>
           </div>
 
-          <!-- Coach's Daily Standards -->
+          <!-- Daily Standards Checklist -->
           <div class="card">
-            <h3 class="section-title" style="margin-bottom: 6px;">🔥 Daily Recomp Standards</h3>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;">Zero oil when cooking carbs; absolute minimum spray/oil on proteins.</p>
+            <h3 class="section-title" style="margin-bottom: 4px;">🔥 Daily Recomp Standards</h3>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;">Coach's non-negotiables driving your 104.4 → 98 kg drop.</p>
 
             <div class="habit-row" id="habit-steps">
               <div class="custom-check">✓</div>
               <div>
                 <div style="font-weight: 800; font-size: 0.9rem;">🚶 8,000+ Daily Steps</div>
-                <div style="font-size: 0.76rem; color: var(--text-muted);">Primary low-fatigue fat-loss driver</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Consistent low-fatigue fat oxidation</div>
               </div>
             </div>
 
@@ -1833,22 +2325,30 @@
               <div class="custom-check">✓</div>
               <div>
                 <div style="font-weight: 800; font-size: 0.9rem;">🍵 Green Tea & Herbs (2x / day)</div>
-                <div style="font-size: 0.76rem; color: var(--text-muted);">Digestion, polyphenols & appetite control</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Digestion, antioxidants & appetite control</div>
+              </div>
+            </div>
+
+            <div class="habit-row" id="habit-oil">
+              <div class="custom-check">✓</div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem;">🍳 Zero Oil on Carbs / Minimal on Proteins</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Protects your true calorie deficit</div>
               </div>
             </div>
           </div>
 
-          <!-- Daily Diet & Energy Quick-Notes -->
+          <!-- Auto-Saving Daily Diet & Energy Notes -->
           <div class="card">
             <div class="section-header" style="margin-bottom: 8px;">
-              <h3 class="section-title">📝 Diet & Energy Notes</h3>
-              <span style="font-size: 0.73rem; color: var(--text-muted); font-weight: 700;">Auto-saved for AI Export</span>
+              <h3 class="section-title">📝 Daily Diet & Energy Notes</h3>
+              <span style="font-size: 0.73rem; color: var(--text-muted); font-weight: 700;">Included in AI Export</span>
             </div>
-            <textarea id="diet-notes-input" class="notes-textarea" placeholder="Log hunger levels, gym energy at 98kg, sleep quality, or food swaps (e.g. Balady bread vs toast, potatoes vs rice)..."></textarea>
+            <textarea id="diet-notes-input" class="notes-textarea" placeholder="Log hunger levels, gym energy at 98kg, sleep, or food swaps (Balady bread vs brown toast, potatoes vs basmati rice)..."></textarea>
           </div>
 
           <!-- Reset Day Button -->
-          <button class="btn-reset-day" id="btn-reset-day">🔄 Reset Day (Meals, Water & Habits)</button>
+          <button class="btn-reset-day" id="btn-reset-day">🔄 Reset Day (Checkboxes & Today's Water)</button>
         </div>
       </div>
     </main>
@@ -1857,12 +2357,37 @@
          TAB 2: HEAVY GYM & WORKOUTS SECTION
          ======================================================================== -->
     <section id="tab-gym" class="tab-section">
-      <!-- Sticky One-Handed Gym Rest Timer -->
-      <div class="timer-sticky-bar" id="timer-bar">
+      <!-- Collapsible Progressive Overload Rules Banner -->
+      <details class="overload-banner">
+        <summary>
+          <span>📈 Double Progression & 98 kg Heavy Overload Rules</span>
+          <span style="color: var(--web-blue); font-size: 0.8rem; white-space: nowrap;">Rules ▾</span>
+        </summary>
+        <div class="overload-content">
+          <div>• <strong>Double Progression Rule:</strong> Keep the weight fixed until you hit the <strong>top of the target rep range</strong> across all heavy working sets at <strong>RPE 8.5–9</strong> (1–2 clean reps in reserve). Next week, add <strong>+2.5 kg</strong> on upper-body lifts or <strong>+5 kg</strong> on lower-body compounds.</div>
+          <div>• <strong>InBody Left-Leg Asymmetry Priority:</strong> Scan showed Left Leg at <strong>8.81 kg (91.5%)</strong> vs Right Leg at <strong>9.01 kg (93.6%)</strong>. Always perform unilateral leg exercises on your <strong>LEFT LEG FIRST</strong> and match exact reps on the Right.</div>
+          <div>• <strong>Cardio & CNS Protection:</strong> Keep Stairmaster (SPM 8, 15 min) post-upper workouts or separated from heavy leg sessions so lower-body recovery goes straight into lean muscle synthesis.</div>
+        </div>
+      </details>
+
+      <!-- 5-Day Split Sub-Tabs -->
+      <div class="day-tabs-scroll" id="gym-day-tabs" role="tablist"></div>
+
+      <!-- Active Workout Day Summary Header -->
+      <div class="card" id="active-day-banner" style="padding: 14px 16px; border-left: 4px solid var(--crimson);"></div>
+
+      <!-- Exercises Roster Cards -->
+      <div class="exercises-grid" id="exercises-container"></div>
+
+      <!-- Daily Finisher Note -->
+      <div class="card" id="day-finisher-card" style="margin-top: 16px;"></div>
+
+      <!-- Sticky One-Handed Rest Timer Docked Above Bottom Nav -->
+      <div class="timer-dock" id="timer-bar">
         <div class="timer-readout">
-          <span style="font-size: 1.15rem;">⏱️</span>
+          <span style="font-size: 1.18rem;">⏱️</span>
           <div>
-            <div style="font-size: 0.68rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted); letter-spacing: 0.04em;">Heavy Set Rest</div>
+            <div style="font-size: 0.67rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted); letter-spacing: 0.04em;">Heavy Rest Timer</div>
             <div class="timer-clock" id="timer-display">00:00</div>
           </div>
         </div>
@@ -1870,67 +2395,80 @@
           <button class="btn-timer" data-sec="90">90s</button>
           <button class="btn-timer" data-sec="120">2:00</button>
           <button class="btn-timer" data-sec="180">3:00</button>
-          <button class="btn-timer" id="timer-pause-btn" style="background: var(--bg-card);">⏯️</button>
-          <button class="btn-timer" id="timer-reset-btn" style="background: var(--bg-card);">✖</button>
+          <button class="btn-timer" id="timer-plus30-btn">+30s</button>
+          <button class="btn-timer" id="timer-reset-btn" aria-label="Clear Timer">✕</button>
         </div>
       </div>
-
-      <!-- Double Progression Overload Guide -->
-      <details class="overload-banner">
-        <summary>
-          <span>📈 98kg Heavy Double-Progression System & Joint Safety Rules</span>
-          <span style="color: var(--web-blue); font-size: 0.8rem;">Tap to view ▾</span>
-        </summary>
-        <div class="overload-content">
-          <div>• <strong>Why Upgraded:</strong> Your previous plan stacked 1 single warm-up set into heavy top sets, zero-rest supersets, and multiple sets "till failure" + daily Stairmaster. That creates metabolic fatigue that caps mechanical tension and stalls lower-body growth.</div>
-          <div>• <strong>When to Add Weight:</strong> Keep a fixed working weight until you hit the <strong>top of the target rep range</strong> across all working sets at RPE 8.5–9 (1–2 clean reps left in the tank). Next session, add <strong>+2.5 kg</strong> on upper-body lifts or <strong>+5 kg</strong> on lower-body compounds.</div>
-          <div>• <strong>InBody Leg Asymmetry Fix:</strong> Your Oct 27 scan showed Legs at 93.6% Right (9.01 kg) and 91.5% Left (8.81 kg). Start unilateral leg sets with your <strong>Left Leg first</strong> and match the exact same reps on the Right.</div>
-        </div>
-      </details>
-
-      <!-- 5-Day Split Selector -->
-      <div class="day-tabs-scroll" id="gym-day-tabs" role="tablist"></div>
-
-      <!-- Active Workout Day Header -->
-      <div class="card" id="active-day-banner" style="padding: 14px 18px; border-left: 4px solid var(--crimson);"></div>
-
-      <!-- Exercises List -->
-      <div class="exercises-grid" id="exercises-container"></div>
-
-      <!-- Core & Cardio Finisher Card -->
-      <div class="card" id="day-finisher-card" style="margin-top: 16px;"></div>
     </section>
 
     <!-- ========================================================================
-         TAB 3: VISUAL PROGRESS, INBODY SCORECARD & SVG CHARTS
+         TAB 3: PROGRESS, INBODY 770 SCORECARD & SVG CHARTS
          ======================================================================== -->
     <section id="tab-progress" class="tab-section">
-      <!-- Baseline vs Current vs Next InBody Target Scorecard -->
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title">🧬 InBody 770 Recomposition Scorecard</h2>
-          <span class="badge badge-blue">Oct 27 Scan → Current → Next Scan Goal</span>
+          <h2 class="section-title">🧬 InBody 770 Baseline (104.4 kg) vs Current Scorecard</h2>
+          <span class="badge badge-blue">Next Scan Target: 6–8 Weeks</span>
         </div>
+
         <div class="scorecard-grid">
           <div class="score-item">
             <div class="label">Bodyweight</div>
             <div class="val">104.4 → <span id="sc-cur-weight" style="color: var(--crimson);">98.0</span> kg</div>
-            <div class="target">🎯 Next Scan: 92.0–93.0 kg</div>
+            <div class="target" id="sc-weight-delta-note">🎯 Next Scan Target: 92–93 kg</div>
           </div>
           <div class="score-item">
-            <div class="label">Skeletal Muscle (SMM)</div>
-            <div class="val">34.0 kg <span style="font-size: 0.8rem; color: var(--text-muted);">(SMI 9.0)</span></div>
-            <div class="target">🎯 Next Scan: 34.5–35.0+ kg</div>
+            <div class="label">Skeletal Muscle Mass</div>
+            <div class="val">34.0 kg <span style="font-size: 0.78rem; color: var(--text-muted);">(SMI 9.0)</span></div>
+            <div class="target">🎯 Target: 35.0+ kg SMM</div>
           </div>
           <div class="score-item">
-            <div class="label">Body Fat % (PBF)</div>
-            <div class="val">42.1% <span style="font-size: 0.8rem; color: var(--text-muted);">(44.0 kg)</span></div>
-            <div class="target">🎯 Next Scan: &lt; 35.5% (&lt;33 kg)</div>
+            <div class="label">Body Fat Mass</div>
+            <div class="val">44.0 kg <span style="font-size: 0.78rem; color: var(--text-muted);">(~37.8 kg est.)</span></div>
+            <div class="target">🎯 Next Scan: &lt; 33.0 kg</div>
           </div>
           <div class="score-item">
-            <div class="label">Visceral Fat & BMR</div>
-            <div class="val">209.4 cm² <span style="font-size: 0.8rem; color: var(--text-muted);">| 1675 kcal</span></div>
-            <div class="target">🎯 Next Scan: &lt; 165 cm² VFA</div>
+            <div class="label">Percent Body Fat (PBF)</div>
+            <div class="val">42.1%</div>
+            <div class="target">🎯 Next Scan: &lt; 35.0%</div>
+          </div>
+          <div class="score-item">
+            <div class="label">Visceral Fat Area</div>
+            <div class="val">209.4 cm²</div>
+            <div class="target">🎯 Priority Target: &lt; 165 cm²</div>
+          </div>
+          <div class="score-item">
+            <div class="label">Basal Metabolic Rate</div>
+            <div class="val">1,675 kcal</div>
+            <div class="target">🎯 Protect &amp; Raise via Heavy Lifts</div>
+          </div>
+        </div>
+
+        <!-- Segmental Lean Distribution Bars -->
+        <h3 style="font-size: 0.92rem; font-weight: 800; margin-top: 18px;">🦿 InBody Segmental Lean Distribution</h3>
+        <div class="segmental-grid">
+          <div class="seg-row">
+            <div class="seg-top"><span>Left Arm (Strongest)</span><span>3.71 kg • <strong style="color:var(--emerald);">107.3%</strong></span></div>
+            <div class="progress-track"><div class="progress-fill emerald" style="width:94%;"></div></div>
+          </div>
+          <div class="seg-row">
+            <div class="seg-top"><span>Right Arm</span><span>3.59 kg • <strong style="color:var(--emerald);">103.6%</strong></span></div>
+            <div class="progress-track"><div class="progress-fill emerald" style="width:90%;"></div></div>
+          </div>
+          <div class="seg-row">
+            <div class="seg-top"><span>Trunk Core</span><span>28.3 kg • <strong style="color:#60A5FA;">102.7%</strong></span></div>
+            <div class="progress-track"><div class="progress-fill blue" style="width:88%;"></div></div>
+          </div>
+          <div class="seg-row">
+            <div class="seg-top"><span>Right Leg</span><span>9.01 kg • <strong style="color:var(--amber);">93.6%</strong></span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:76%; background:var(--amber);"></div></div>
+          </div>
+          <div class="seg-row priority-lag" style="grid-column: 1 / -1;">
+            <div class="seg-top">
+              <span>🎯 Left Leg (Priority Catch-Up • -0.20 kg gap)</span>
+              <span>8.81 kg • <strong style="color:var(--crimson);">91.5%</strong></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:73%;"></div></div>
           </div>
         </div>
 
@@ -1939,64 +2477,61 @@
           <div class="audit-col">
             <span class="badge badge-keep">✅ Keep Doing (Green)</span>
             <ul>
-              <li><strong>2,336 kcal 6-Meal Rhythm:</strong> Delivered a clean -6.4 kg drop without crashing gym performance.</li>
-              <li><strong>Pre/Post-Workout Carbs:</strong> Meal 3 (65g C) + Meal 4 (66g C) perfectly fuel glycogen for heavy lifting.</li>
-              <li><strong>8,000+ Steps & 4L Water:</strong> High NEAT fat burn with optimal intracellular hydration (27.6 L ICW).</li>
+              <li><strong>2,336 kcal 6-Meal Plan:</strong> Proven deficit driving your -6.4 kg drop with zero energy crash.</li>
+              <li><strong>8,000+ Daily Steps &amp; 4.0L+ Water:</strong> Keeps fat loss moving without taxing joint/CNS recovery.</li>
+              <li><strong>Consistent 5-Day Adherence:</strong> Solid PPL + Upper/Lower rhythm.</li>
             </ul>
           </div>
           <div class="audit-col">
-            <span class="badge badge-tune">⚡ Fine-Tune at 98kg (Amber)</span>
+            <span class="badge badge-tune">⚡ Fine-Tune (Amber)</span>
             <ul>
-              <li><strong>Protein Floor (167g → 185–190g):</strong> At 98 kg with 34 kg SMM, adding ~23g lean protein in Meal 5 maximizes muscle retention under heavier loads.</li>
-              <li><strong>Pre-Lift Timing:</strong> Eat Meal 3 (Corn Flakes/Oats + Banana) 60–75 mins pre-workout with 500ml water + pinch of salt.</li>
-              <li><strong>Next InBody Scan Timing:</strong> Re-scan 6–8 weeks from today fasted in the morning.</li>
+              <li><strong>Bump Protein (~185–195g at 98 kg):</strong> Use the 98 kg Fine-Tune toggle to protect and grow lean mass.</li>
+              <li><strong>Peri-Workout Carbs:</strong> Take Meal 3 (64g C) 60–75m pre-lift + pinch of salt.</li>
+              <li><strong>Automated iPhone Water Alerts:</strong> Export `.ics` reminders so 4.0L happens effortlessly.</li>
             </ul>
           </div>
           <div class="audit-col">
-            <span class="badge badge-upgrade">🔥 Upgraded in Gym (Red)</span>
+            <span class="badge badge-upgrade">🔥 Upgrade (Red)</span>
             <ul>
-              <li><strong>Lower-Body Lag & Asymmetry:</strong> Legs trailed upper body (93.6% R / 91.5% L vs 107.3% L Arm). Added Bulgarian Split Squats & Left-leg top-up sets.</li>
-              <li><strong>Removed Junk Failure Sets:</strong> Replaced 1-warmup + "till failure" sets & zero-rest arm/delt supersets with 2–3 ramp-up sets, 5–8 rep heavy compounds, and 2–3 min rests.</li>
-              <li><strong>Protected Leg Recovery:</strong> Skipped Stairmaster right after Heavy Leg days.</li>
+              <li><strong>2–3 Ramp Warm-Ups + Heavy 5–8 Reps:</strong> Replaces 1-warmup "till failure" sets and zero-rest supersets.</li>
+              <li><strong>2.5–3 Min Heavy Rests:</strong> Sustains maximal mechanical tension across all working sets.</li>
+              <li><strong>Left-Leg-First Unilateral Work:</strong> Bulgarian Split Squats &amp; Unilateral Extensions close the 8.81 vs 9.01 kg leg asymmetry.</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Bodyweight Trend SVG Chart -->
+      <!-- Responsive Bodyweight Progress SVG Chart -->
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title">📉 Bodyweight Recomp Trend (kg)</h3>
-          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Log new weights anytime in top header</span>
+          <h3 class="section-title">📉 Bodyweight Progress Chart (kg)</h3>
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">104.4 kg InBody → Live Logs</span>
         </div>
         <div class="svg-chart-wrap" id="weight-chart-container"></div>
         <div class="weight-history-chips" id="weight-chips-container"></div>
       </div>
 
-      <!-- Strength Progression Visual Chart -->
+      <!-- Responsive Exercise Strength & Est. 1RM SVG Chart -->
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title">🕷️ Exercise Strength & Est. 1RM Curve</h3>
-          <select id="exercise-chart-select" class="chart-select" aria-label="Select Exercise to Plot"></select>
+          <h3 class="section-title">🕷️ Exercise Strength &amp; Est. 1RM Chart</h3>
+          <select id="exercise-chart-select" class="chart-select" aria-label="Select Exercise to Inspect"></select>
         </div>
         <div class="svg-chart-wrap" id="strength-chart-container"></div>
-
-        <h4 style="font-size: 0.95rem; font-weight: 800; margin-top: 20px;">💪 Key Compound Working Weight vs. All-Time Max PR</h4>
-        <div class="compound-bars" id="compound-bars-container"></div>
       </div>
     </section>
 
     <!-- ========================================================================
-         TAB 4: ONE-TAP AI PROMPT EXPORT & BACKUP
+         TAB 4: AI EXPORT & BACKUP HUB
          ======================================================================== -->
     <section id="tab-export" class="tab-section">
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title">🔥 1-Tap AI Coach Data Export</h2>
-          <span class="badge badge-upgrade">Ready for Future Plan Updates</span>
+          <h2 class="section-title">🔥 1-Tap AI Coaching Prompt Generator</h2>
+          <span class="badge badge-upgrade">All Progress &amp; PRs Ready</span>
         </div>
         <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
-          Tap below to copy your complete current bodyweight trend, InBody baseline context, today's macro & hydration adherence, diet notes, and every exercise's Current Weight, Max PR, and Est. 1RM—formatted cleanly to paste straight into your next AI coaching prompt.
+          Copies your complete current bodyweight, delta from your 104.4 kg InBody baseline, meal &amp; 4.0L hydration status, active water reminder schedule, diet notes, and every exercise's Current Weight, Reps &amp; Max PRs across all 5 days.
         </p>
 
         <button class="btn-hero-export" id="btn-copy-ai-prompt">
@@ -2009,14 +2544,14 @@
         <div class="utility-btns-grid">
           <button class="btn-utility" id="btn-export-json">💾 Export JSON Backup</button>
           <button class="btn-utility" id="btn-import-json-trigger">📂 Import JSON Backup</button>
-          <button class="btn-utility" id="btn-download-html">⬇️ Download Standalone HTML</button>
+          <button class="btn-utility" id="btn-download-html">⬇️ Download index.html</button>
         </div>
         <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;" />
       </div>
     </section>
   </div>
 
-  <!-- Mobile Glassmorphic Bottom Navigation Bar -->
+  <!-- Mobile Bottom Glassmorphic Tab Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
     <button class="mobile-tab-btn active" data-tab="food">
       <span class="nav-emoji">🥩</span>
@@ -2038,19 +2573,27 @@
 
   <script>
     /* ==========================================================================
-       DEFAULT DATA DEFINITIONS: AHMED'S NUTRITION & UPGRADED 5-DAY HEAVY SPLIT
+       1. DATA DEFINITIONS: EXACT 6-MEAL PLAN & 5-DAY HEAVY ROSTER
        ========================================================================== */
-    const STORAGE_KEY = 'ahmed_spider_recomp_v1';
+    const PRIMARY_STORAGE_KEY = 'ahmed_spider_recomp_v1';
+    const MIRROR_STORAGE_KEY = 'spiderRecompHub_v1';
+    const LEGACY_KEYS = [
+      'ahmed_spider_recomp_v1',
+      'spiderRecompHub_v1',
+      'spider_recomp_state',
+      'spiderRecompState'
+    ];
 
+    // Exact 6-Meal Plan (2,336 kcal | 167g P | 261g C | 52g F) + 98kg Heavy-Lift Fine-Tune (~192g P / ~2,360 kcal)
     const BASE_MEALS = [
       {
         id: 'm1',
-        name: 'Meal 1: Breakfast',
-        timing: 'Morning Foundation',
-        kcal: 520, p: 27, c: 30, f: 32,
+        name: 'Meal 1 — Breakfast',
+        timing: 'Morning Metabolism & Healthy Fats',
+        kcal: 520, p: 25, c: 30, f: 33,
         items: [
           '3 medium Whole Eggs (132 g)',
-          '2 slices Rich Bake Brown Toast Bread',
+          '2 slices Rich Bake Brown Toast',
           '1 slice Turkey Bacon (14 g)',
           '1 tbsp Olive Oil (13.5 g)'
         ],
@@ -2058,157 +2601,171 @@
       },
       {
         id: 'm2',
-        name: 'Meal 2: 1st Meal',
-        timing: 'Early Afternoon Lean Protein',
-        kcal: 425, p: 49, c: 38, f: 6,
+        name: 'Meal 2 — 1st Meal',
+        timing: 'Lean Protein & Complex Carbs',
+        kcal: 425, p: 48, c: 36, f: 6,
+        boostKcal: 500, boostP: 63, boostC: 36, boostF: 7,
         items: [
-          '150 g Chicken Breast, Boneless, Skinless (Cooked weight)',
-          '1 Balady Bread loaf (182 kcal)',
+          '150 g Cooked Chicken Breast (boneless, skinless)',
+          '1 Balady Bread loaf',
           '20 g Mustard Sauce'
         ],
-        swap: 'Swap: 2 slices Rich Bake Brown Toast instead of Balady Bread'
+        boostItems: [
+          '⚡ 98 kg Fine-Tune: 200 g Cooked Chicken Breast (+50 g lean boost)',
+          '1 Balady Bread loaf',
+          '20 g Mustard Sauce'
+        ],
+        swap: 'Swap: 2 slices Brown Toast instead of 1 Balady Bread loaf'
       },
       {
         id: 'm3',
-        name: 'Meal 3: Mid-Day / Pre-Workout',
-        timing: '60–75 min Pre-Lift Fast Glycogen',
-        kcal: 313, p: 11, c: 65, f: 1,
+        name: 'Meal 3 — Mid-Day / Pre-Workout',
+        timing: 'Take 60–75 min Pre-Lift + Pinch of Salt for Pump',
+        kcal: 313, p: 11, c: 64, f: 1,
         items: [
           '40 g Kellogg\'s Corn Flakes',
           '200 ml Lamar Skimmed Milk',
           '1 medium Fresh Banana (118 g)'
         ],
-        swap: 'Swap: 37 g Oat Flakes + pinch of sea salt pre-heavy session'
+        swap: 'Swap: 37 g Oat Flakes instead of 40 g Corn Flakes'
       },
       {
         id: 'm4',
-        name: 'Meal 4: 2nd Meal / Post-Workout',
-        timing: 'Primary Recovery & Muscle Synthesis',
-        kcal: 588, p: 66, c: 66, f: 6,
+        name: 'Meal 4 — 2nd Meal / Post-Workout',
+        timing: 'Heavy Recovery & Glycogen Replenishment',
+        kcal: 588, p: 66, c: 68, f: 5,
         items: [
-          '200 g Grilled Skinless Chicken Breast (Cooked weight)',
+          '200 g Grilled Chicken Breast (skinless, boneless)',
           '200 g Cooked Basmati Rice',
           '200 g Mixed Veggies (Salad or Grilled)'
         ],
-        swap: 'Carb Swap: 145 g Cooked Pasta OR 300 g Potatoes (weighed raw)'
+        swap: 'Carb Swaps: 145 g Cooked Pasta OR 300 g Raw Potatoes'
       },
       {
         id: 'm5',
-        name: 'Meal 5: Mid-Day Snack (Optional)',
-        timing: 'Flexible Craving Control or Protein Boost',
-        kcal: 200, p: 3, c: 40, f: 3,
-        boostKcal: 160, boostP: 26, boostC: 10, boostF: 1,
+        name: 'Meal 5 — Optional Mid-Day Snack',
+        timing: 'Flexible Adherence Snack (Up to 200 kcal)',
+        kcal: 199, p: 4, c: 20, f: 2,
+        boostKcal: 148, boostP: 4, boostC: 20, boostF: 2,
         items: [
-          'Up to 200 kcal: 30 g Air-Popped Popcorn, 300 g Mango, 600 g Watermelon, 1 Corona Stevia Chocolate Bar, or 1 scoop Ice Cream'
+          'Choice up to 200 kcal: 30 g Air-Popped Popcorn, 300 g Mango, 600 g Watermelon, 1 Corona Stevia Chocolate Bar, or 1 scoop Nestlé / Squeeze Ice Cream'
         ],
-        boostItems: [
-          '⚡ 98kg Heavy-Lift Swap Active: 170 g Light Greek Yogurt OR 1 scoop Whey Isolate in cold water + 100 g Berries/Watermelon'
-        ],
-        swap: '98kg Tip: Toggle Protein Fine-Tune above on heavy lift days (+23g P)'
+        swap: 'Fits cravings cleanly inside daily deficit'
       },
       {
         id: 'm6',
-        name: 'Meal 6: Dinner',
-        timing: 'Evening Slow-Digesting Fiber & Casein',
-        kcal: 291, p: 11, c: 42, f: 4,
+        name: 'Meal 6 — Dinner',
+        timing: 'Overnight Slow-Release Recovery & Fiber',
+        kcal: 291, p: 13, c: 43, f: 5,
+        boostKcal: 291, boostP: 23, boostC: 39, f: 4, boostF: 4,
         items: [
-          '2 cups Juhayna Light Yogurt',
+          '2x Juhayna Light Yogurt',
           '1 large Fresh Apple (223 g)',
-          '1 tbsp Chia Seeds (10 g)',
-          '1 tbsp Ground Cinnamon (7.8 g)'
+          '1 tbsp Ground Cinnamon (7.8 g)',
+          '1 tbsp Chia Seeds (10 g)'
         ],
-        swap: 'High satiety overnight recovery meal'
+        boostItems: [
+          '⚡ 98 kg Fine-Tune: Swap/add 150 g High-Protein Greek Yogurt or Cottage Cheese (+10 g P)',
+          '1 large Fresh Apple (223 g)',
+          '1 tbsp Ground Cinnamon + 1 tbsp Chia Seeds (10 g)'
+        ],
+        swap: 'High-satiety evening casein + omega-3 fiber'
       }
     ];
 
+    // Upgraded 5-Day Heavy Mechanical-Tension Roster (Preserving previous IDs where identical for seamless PR migration)
     const WORKOUT_SPLIT = [
       {
         id: 'push',
-        shortName: 'Day 1: Push',
+        shortName: 'Push',
         emoji: '💪',
-        title: 'Day 1: Heavy Push — Chest / Shoulders / Triceps',
-        warmup: '2 min Band Pull-Aparts + Scapular Push-Ups + 3 Progressive Ramp-Up Sets on Smith Incline (50%×8, 70%×5, 85%×2)',
-        finisher: 'Core & Cardio: Cable Crunches (2×10–12 heavy) + Hanging/Captain\'s Chair Leg Raises (2×10–12). 12–15 min Incline Walk or Stairmaster (SPM 6–7).',
+        title: 'Day 1 — Push (Heavy Chest / Shoulders / Triceps)',
+        warmup: '2 min Band Pull-Aparts + Scapular Push-Ups + 3 progressive ramp warm-ups on Smith Incline (50%×8, 70%×5, 85%×2)',
+        finisher: 'Optional Post-Lift Cardio: 15 min Stairmaster (SPM 8) or Incline Treadmill Walk to drive visceral fat loss.',
         exercises: [
-          { id: 'push_smith_inc', name: 'Smith Incline Bench Press', warmupSets: '3 ramp sets', sets: '3 Heavy Sets', reps: '5–7', rest: '3 min', rpe: 'RPE 8.5', cue: 'Primary upper-chest mechanical tension. 2-sec controlled lower to upper clavicle, explosive press.', compound: true },
-          { id: 'push_flat_mach', name: 'Flat Machine Chest Press', warmupSets: '1 feeder set', sets: '3 Working Sets', reps: '6–8', rest: '2.5 min', rpe: 'RPE 8.5–9', cue: 'Pin shoulder blades into pad; deep stretch without bouncing at bottom.', compound: true },
-          { id: 'push_sh_mach', name: 'Seated Shoulder Press Machine', warmupSets: '1 feeder set', sets: '2 Heavy Sets', reps: '6–8', rest: '2.5 min', rpe: 'RPE 8.5', cue: 'Moved before lateral raises so delts press heavy loads while fresh.' },
-          { id: 'push_lat_raise', name: 'Cable or DB Lateral Raises', warmupSets: 'None', sets: '3 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: 'Lead with elbows out toward walls; brief control at shoulder height.' },
-          { id: 'push_tri_ext', name: 'Cable Triceps Bar / Rope Pressdown', warmupSets: '1 light set', sets: '2 Heavy Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Lock elbows tight at ribs; full lockout squeeze.' },
-          { id: 'push_oh_tri', name: 'Overhead Cable Triceps Extension', warmupSets: 'None', sets: '2 Working Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Deep stretch on triceps long head; avoid flaring elbows wide.' },
-          { id: 'push_pec_fly', name: 'Pec Deck / Fly Machine', warmupSets: 'None', sets: '2 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: '1-sec peak squeeze; stop 1 clean rep shy of failure to protect shoulder joints.' }
+          { id: 'push_smith_inc', name: 'Smith Incline Bench Press', warmupSets: '3 ramp warm-ups', sets: '3 heavy sets', reps: '5–8', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Control 2s eccentric to upper chest, drive explosively.', compound: true },
+          { id: 'push_flat_mach', name: 'Flat Machine Chest Press', warmupSets: '1 warm-up', sets: '2 heavy sets', reps: '6–8', rest: '2.5 min', restSec: 150, rpe: 'RPE 8.5–9', cue: 'Pin scapulae hard into pad; full controlled stretch.', compound: true },
+          { id: 'push_sh_mach', name: 'Seated Shoulder Press Machine', warmupSets: '1 warm-up', sets: '2 heavy sets', reps: '6–8', rest: '2.5 min', restSec: 150, rpe: 'RPE 8.5', cue: 'Press heavy before isolation fatigue; smooth vertical drive.' },
+          { id: 'push_lat_raise', name: 'Cable or DB Lateral Raises', warmupSets: '1 warm-up', sets: '3 working sets', reps: '8–12', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Strict side-delt lead out to walls, zero torso momentum.' },
+          { id: 'push_oh_tri', name: 'Overhead Cable Triceps Extension', warmupSets: 'None', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Full long-head stretch behind head; lock elbows in.' },
+          { id: 'push_tri_ext', name: 'Triceps Rope / Bar Pushdown', warmupSets: 'None', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Pin elbows to ribs; hard 1s lockout squeeze.' },
+          { id: 'push_pec_fly', name: 'Pec Deck / Fly Machine', warmupSets: 'None', sets: '2 sets', reps: '10–12', rest: '90s', restSec: 90, rpe: 'RPE 9–9.5', cue: 'Deep paused pec stretch, hug arms together smoothly.' },
+          { id: 'push_core', name: 'Weighted Cable Crunches + Hanging/Chair Leg Raises', warmupSets: 'None', sets: '2 sets each', reps: '10–15', rest: '60s', restSec: 60, rpe: 'RPE 9', cue: 'Flex spine under load on crunches; curl pelvis up on leg raises.' }
         ]
       },
       {
         id: 'pull',
-        shortName: 'Day 2: Pull',
+        shortName: 'Pull',
         emoji: '🕷️',
-        title: 'Day 2: Heavy Pull — Back / Rear Delts / Biceps',
-        warmup: '2 min Band Pull-Aparts + Dead Hang / Scapular Pulls + 2–3 Ramp-Up Sets on T-Bar Row',
-        finisher: 'Core & Cardio: Weighted Cable Crunches (2×10–12) + Plank (1×60s braced). 12–15 min Incline Walk or Stairmaster (SPM 6–7).',
+        title: 'Day 2 — Pull (Heavy Back Thickness / Width / Biceps / Rear Delts)',
+        warmup: '2 min Band Pull-Aparts + Scapular Pull-Downs + 2 progressive ramp warm-ups on Lat Pulldown & T-Bar Row',
+        finisher: 'Unstacked from zero-rest supersets so every back & arm set moves maximum mechanical load. Optional 15 min Stairmaster (SPM 8).',
         exercises: [
-          { id: 'pull_tbar', name: 'Chest-Supported T-Bar / Upper-Back Row', warmupSets: '3 ramp sets', sets: '3 Heavy Sets', reps: '6–8', rest: '3 min', rpe: 'RPE 8.5', cue: 'Heavy upper-back thickness; protract at bottom, crush scapulae together at top.', compound: true },
-          { id: 'pull_pulldown', name: 'Neutral or Medium-Grip Lat Pulldown', warmupSets: '1–2 feeder sets', sets: '3 Heavy Sets', reps: '6–8', rest: '2.5 min', rpe: 'RPE 8.5–9', cue: 'Depress shoulders first, drive elbows straight down toward hips.', compound: true },
-          { id: 'pull_uni_row', name: 'Unilateral Machine Lat Row', warmupSets: '1 feeder set', sets: '2 Working Sets', reps: '8–10/side', rest: '2 min', rpe: 'RPE 8.5', cue: 'Keep torso locked against pad; match Left & Right reps evenly.' },
-          { id: 'pull_pullover', name: 'Cable Lat Pullover', warmupSets: 'None', sets: '2 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: 'Slight forward hinge; sweep straight arms down to thighs.' },
-          { id: 'pull_reardelt', name: 'Reverse Pec Deck / Rear Delt Cable Fly', warmupSets: 'None', sets: '3 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: 'Uncoupled from zero-rest curl superset so rear delts get full tension.' },
-          { id: 'pull_preacher', name: 'Machine or EZ-Bar Preacher Curls', warmupSets: '1 light set', sets: '2 Heavy Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Control the bottom 20% stretch carefully; curl smoothly without lifting elbows.' },
-          { id: 'pull_hammer', name: 'DB Hammer Curls', warmupSets: 'None', sets: '2 Working Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Neutral grip for brachialis & forearm density; zero body swing.' }
+          { id: 'pull_pulldown', name: 'Lat Pulldown (Neutral or Medium Pronated)', warmupSets: '2 ramp warm-ups', sets: '3 heavy sets', reps: '6–8', rest: '2.5–3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Depress shoulders first; drive elbows straight down toward hips.', compound: true },
+          { id: 'pull_tbar', name: 'Chest-Supported T-Bar / Upper Back Machine Row', warmupSets: '2 ramp warm-ups', sets: '3 heavy sets', reps: '6–8', rest: '2.5–3 min', restSec: 180, rpe: 'RPE 8.5–9', cue: 'Full protraction stretch at bottom, hard scapular retraction at top.', compound: true },
+          { id: 'pull_uni_row', name: 'Unilateral / Machine Lat Row', warmupSets: '1 feeder set', sets: '2 heavy sets', reps: '8–10', rest: '2 min', restSec: 120, rpe: 'RPE 8.5–9', cue: 'Start with Left side first, match exact reps on Right.' },
+          { id: 'pull_pullover', name: 'Cable Lat Pullover', warmupSets: 'None', sets: '2 working sets', reps: '10–12', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Keep lats engaged from overhead stretch all the way to thighs.' },
+          { id: 'pull_reardelt', name: 'Rear Delt Cable Fly', warmupSets: 'None', sets: '3 working sets', reps: '10–12', rest: '75s', restSec: 75, rpe: 'RPE 9', cue: 'Sweep hands wide at 45° angle; isolate posterior delts.' },
+          { id: 'pull_preacher', name: 'Machine / EZ Preacher Curls', warmupSets: '1 warm-up', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Control eccentric completely; squeeze biceps peak.' },
+          { id: 'pull_hammer', name: 'Heavy DB Hammer Curls', warmupSets: 'None', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Strict neutral grip for brachialis & forearm thickness.' },
+          { id: 'pull_shrugs', name: 'Heavy DB or Smith Shrugs', warmupSets: '1 feeder set', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: '1s top pause driving shoulders straight toward ears.' }
         ]
       },
       {
         id: 'legs_a',
-        shortName: 'Day 3: Legs A',
+        shortName: 'Legs A',
         emoji: '🔥',
-        title: 'Day 3: Heavy Legs A — Quad & Left-Leg Symmetry Priority',
-        warmup: '3 min Bodyweight Squats, Leg Swings & Ankle Mobility + 3 Progressive Ramp-Up Sets on Hack Squat',
-        finisher: 'Recovery Rule: SKIP Stairmaster after Heavy Legs A so 100% of recovery builds lower-body lean mass (InBody priority). Hit your 8,000+ daily steps gently.',
+        title: 'Day 3 — Legs A (Quad-Dominant Heavy + Left-Leg Asymmetry Priority)',
+        warmup: '3 min Bodyweight Squats, Leg Swings & Ankle Mobility + 3 ramp warm-up sets on Hack/Barbell Squat',
+        finisher: 'CNS & Hypertrophy Priority: Skip intense Stairmaster immediately post-legs so recovery builds lower-body lean mass; hit 8,000+ daily walking steps.',
         exercises: [
-          { id: 'legsa_hack', name: 'Hack Squat (or Barbell Squat)', warmupSets: '3 ramp sets', sets: '3 Heavy Sets', reps: '5–8', rest: '3 min', rpe: 'RPE 8.5', cue: 'Primary InBody Leg Upgrade! Full knee flexion, brief control at bottom, drive through mid-foot.', compound: true },
-          { id: 'legsa_rdl', name: 'Barbell or DB Romanian Deadlift (RDL)', warmupSets: '2 ramp sets', sets: '3 Heavy Sets', reps: '6–8', rest: '3 min', rpe: 'RPE 8.5', cue: 'Brace lats & core; push hips straight back until hamstrings lock (mid-shin), snap hips through.', compound: true },
-          { id: 'legsa_bss', name: 'DB / Smith Bulgarian Split Squat (Left First)', warmupSets: '1 set/leg', sets: '2 Working Sets', reps: '8–10/leg', rest: '2 min', rpe: 'RPE 8.5', cue: 'Fixes InBody 8.81kg Left vs 9.01kg Right leg gap. Always train Left leg first & match reps on Right.' },
-          { id: 'legsa_curl', name: 'Lying or Seated Leg Curls', warmupSets: '1 feeder set', sets: '3 Working Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Upgraded from "till failure" to heavier 8–10 mechanical tension load; keep hips glued down.' },
-          { id: 'legsa_ext', name: 'Leg Extension', warmupSets: '1 light set', sets: '2 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: '1-sec hard quad squeeze at full extension; 2-sec controlled eccentric.' },
-          { id: 'legsa_calf', name: 'Standing or Leg-Press Calf Raises', warmupSets: '1 set', sets: '3 Heavy Sets', reps: '8–12', rest: '90s', rpe: 'RPE 9', cue: '2-sec pause in deep bottom stretch to eliminate Achilles bounce.' }
+          { id: 'legsa_hack', name: 'Hack Squat or Barbell Squat', warmupSets: '3 ramp warm-ups', sets: '3 heavy sets', reps: '5–8', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Full knee flexion, tight 360° core brace, explosive mid-foot drive.', compound: true },
+          { id: 'legsa_rdl', name: 'Barbell / DB Romanian Deadlift (RDL)', warmupSets: '2 ramp warm-ups', sets: '2 heavy sets', reps: '6–8', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Hinge hips back, lats tight, stop at deep hamstring stretch.', compound: true },
+          { id: 'legsa_bss', name: 'Bulgarian Split Squat or Single-Leg Press', warmupSets: '1 warm-up', sets: '3 sets/leg', reps: '8–10', rest: '2 min', restSec: 120, rpe: 'RPE 8.5', cue: 'LEFT LEG FIRST — InBody 8.81kg Left vs 9.01kg Right; match exact Left reps on Right.' },
+          { id: 'legsa_curl', name: 'Seated or Lying Leg Curl', warmupSets: '1 feeder set', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Keep hips locked into pad; 2s eccentric control.' },
+          { id: 'legsa_ext', name: 'Leg Extension', warmupSets: '1 light set', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: '1s hard quad squeeze at full extension.' },
+          { id: 'legsa_hip_combo', name: 'Hip Adduction + Hip Abduction Machines', warmupSets: 'None', sets: '2 sets each', reps: '10–12', rest: '75s', restSec: 75, rpe: 'RPE 9', cue: 'Controlled full range to add dense inner-thigh & glute medius mass.' },
+          { id: 'legsa_calf', name: 'Standing or Leg-Press Calf Raises', warmupSets: '1 set', sets: '3 heavy sets', reps: '8–12', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: '2s paused bottom stretch, full drive onto big toe.' }
         ]
       },
       {
         id: 'upper',
-        shortName: 'Day 4: Upper',
+        shortName: 'Upper',
         emoji: '💪',
-        title: 'Day 4: Heavy Upper — Chest / Back / Delts / Arms',
-        warmup: '2 min Band Pull-Aparts + Shoulder Rotations + 3 Ramp-Up Sets on Incline Barbell Press',
-        finisher: 'Core & Cardio: Cable Crunches (2×10–12) + Hanging Leg Raises (2×10–12). 12–15 min Incline Treadmill Walk or Stairmaster (SPM 6–7).',
+        title: 'Day 4 — Upper (Heavy Compound Strength & Arm Density)',
+        warmup: '2 min Band Pull-Aparts + Shoulder Rotations + 3 progressive ramp warm-ups on Incline Barbell Bench',
+        finisher: 'Optional Post-Lift Cardio: 15 min Stairmaster (SPM 8) or Incline Walk + Core Bracing.',
         exercises: [
-          { id: 'up_inc_bb', name: 'Incline Barbell Bench Press', warmupSets: '3 ramp sets', sets: '3 Heavy Sets', reps: '5–7', rest: '3 min', rpe: 'RPE 8.5', cue: 'Key upper-body strength benchmark. Arch upper back slightly, plant feet hard, control bar path.', compound: true },
-          { id: 'up_cs_row', name: 'Chest-Supported Machine Row', warmupSets: '2 ramp sets', sets: '3 Heavy Sets', reps: '6–8', rest: '2.5 min', rpe: 'RPE 8.5', cue: 'Zero lower-back fatigue after yesterday\'s RDLs; pull elbows back past torso.', compound: true },
-          { id: 'up_db_press', name: 'Seated Dumbbell Shoulder Press', warmupSets: '1 feeder set', sets: '2 Heavy Sets', reps: '6–8', rest: '2.5 min', rpe: 'RPE 8.5', cue: 'Set bench at 75–80° incline; lower DBs smoothly to ear level.' },
-          { id: 'up_wide_pd', name: 'Wide-Grip Lat Pulldown', warmupSets: '1 feeder set', sets: '3 Working Sets', reps: '8–10', rest: '2 min', rpe: 'RPE 8.5–9', cue: 'Full lat stretch overhead on every rep; pull bar to upper chest.' },
-          { id: 'up_cab_lat', name: 'Single-Arm or Dual Cable Lateral Raise', warmupSets: 'None', sets: '3 Working Sets', reps: '10–12', rest: '75s', rpe: 'RPE 9', cue: 'Set cable pulley at wrist height for maximum bottom-range medial delt tension.' },
-          { id: 'up_ez_curl', name: 'EZ-Bar Biceps Curl (Paired w/ Pressdown)', warmupSets: '1 light set', sets: '2 Heavy Sets', reps: '8–10', rest: '60s', rpe: 'RPE 9', cue: 'Rest 60s before Triceps Rope Pressdown instead of rushing zero-rest supersets.' },
-          { id: 'up_rope_tri', name: 'Triceps Rope Pushdown (Paired w/ Curl)', warmupSets: 'None', sets: '2 Heavy Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Split rope apart at bottom; full triceps contraction.' }
+          { id: 'up_inc_bb', name: 'Incline Barbell Bench Press', warmupSets: '3 ramp warm-ups', sets: '3 heavy sets', reps: '5–7', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Primary upper-body strength benchmark. Tight upper-back shelf & leg drive.', compound: true },
+          { id: 'up_cs_row', name: 'Chest-Supported Machine / DB Row', warmupSets: '2 warm-ups', sets: '3 heavy sets', reps: '6–8', rest: '2.5 min', restSec: 150, rpe: 'RPE 8.5', cue: 'Spares lower back after Legs A; drive elbows past ribs.', compound: true },
+          { id: 'up_db_press', name: 'Seated DB Shoulder Press', warmupSets: '1 warm-up', sets: '2 heavy sets', reps: '6–8', rest: '2.5 min', restSec: 150, rpe: 'RPE 8.5', cue: '75° bench angle; lower DBs smoothly to ear level.' },
+          { id: 'up_wide_pd', name: 'Wide-Grip Lat Pulldown', warmupSets: '1 warm-up', sets: '2 heavy + 1 backoff', reps: '6–8 / 8–10', rest: '2 min', restSec: 120, rpe: 'RPE 8.5–9', cue: '2 heavy top sets (6–8), then drop 10–15% for 1 clean backoff set (8–10).' },
+          { id: 'up_cab_lat', name: 'Cable Lateral Raise', warmupSets: 'None', sets: '3 sets', reps: '10–12', rest: '75s', restSec: 75, rpe: 'RPE 9', cue: 'Wrist-height pulley for constant bottom-to-top medial delt tension.' },
+          { id: 'up_rev_pec', name: 'Reverse Pec Deck / Rear Delt Fly', warmupSets: 'None', sets: '2 sets', reps: '10–12', rest: '75s', restSec: 75, rpe: 'RPE 9', cue: 'Reach out wide rather than pinching traps.' },
+          { id: 'up_ez_curl', name: 'EZ-Bar Curl', warmupSets: '1 light set', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Full rest between sets for heavier biceps loading.' },
+          { id: 'up_rope_tri', name: 'Triceps Rope Pushdown', warmupSets: 'None', sets: '2 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Split rope apart hard at bottom lockout.' }
         ]
       },
       {
         id: 'lower_b',
-        shortName: 'Day 5: Lower B',
+        shortName: 'Lower B',
         emoji: '🕷️',
-        title: 'Day 5: Heavy Lower B — Squat & Posterior Hypertrophy',
-        warmup: '3 min Hip Openers, Bodyweight Squats + 3 Progressive Ramp-Up Sets on Back Squat',
-        finisher: 'Recovery Rule: Skip Stairmaster immediately post-leg session; prioritize Meal 4 (200g Chicken + 200g Basmati Rice) & 8h sleep.',
+        title: 'Day 5 — Lower B (Heavy Squat & Posterior Chain + Left-Leg Catch-Up)',
+        warmup: '3 min Hip Openers, Bodyweight Squats + 3 progressive ramp warm-ups on Barbell Back Squat',
+        finisher: 'Post-Session Priority: Fuel immediately with Meal 4 (200g Chicken + 200g Basmati Rice) and keep Stairmaster separate from heavy leg day.',
         exercises: [
-          { id: 'lowb_squat', name: 'Barbell Back Squat', warmupSets: '3 ramp sets', sets: '3 Heavy Sets', reps: '5–7', rest: '3 min', rpe: 'RPE 8.5', cue: '360° core brace into belt/abs, consistent hip-crease depth, strong vertical drive.', compound: true },
-          { id: 'lowb_legpress', name: 'Heavy 45° Leg Press (+1 Left-Leg Set)', warmupSets: '2 ramp sets', sets: '3 Heavy Sets', reps: '8–10', rest: '2.5 min', rpe: 'RPE 8.5–9', cue: 'Keep lower back flat on pad! After 3 bilateral sets, do 1 controlled Left-Leg-only set of 10 reps.', compound: true },
-          { id: 'lowb_seat_curl', name: 'Seated Leg Curl (Before Extensions)', warmupSets: '1 feeder set', sets: '3 Heavy Sets', reps: '8–10', rest: '2 min', rpe: 'RPE 9', cue: 'Seated position pre-stretches hamstrings at hip for superior hypertrophy; lean slightly forward.' },
-          { id: 'lowb_adductor', name: 'Hip Adduction Machine', warmupSets: '1 light set', sets: '2 Heavy Sets', reps: '8–12', rest: '90s', rpe: 'RPE 9', cue: 'Crucial inner-thigh mass builder to raise overall leg lean mass % on next InBody.' },
-          { id: 'lowb_ext', name: 'Leg Extension', warmupSets: 'None', sets: '2 Working Sets', reps: '10–12', rest: '90s', rpe: 'RPE 9', cue: 'Controlled quad finisher; 1-sec hold at top.' },
-          { id: 'lowb_calf', name: 'Standing Calf Raise', warmupSets: '1 set', sets: '3 Heavy Sets', reps: '8–10', rest: '90s', rpe: 'RPE 9', cue: 'Full stretch at bottom, drive high onto big toe.' }
+          { id: 'lowb_squat', name: 'Barbell Back Squat', warmupSets: '3 ramp warm-ups', sets: '3 heavy sets', reps: '5–7', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Brace core 360°, hit consistent hip-crease depth, drive vertically.', compound: true },
+          { id: 'lowb_rdl', name: 'Heavy Romanian Deadlift (RDL)', warmupSets: '2 ramp warm-ups', sets: '3 heavy sets', reps: '6–8', rest: '3 min', restSec: 180, rpe: 'RPE 8.5', cue: 'Keep bar grazing thighs/shins, neutral spine, powerful glute lockout.', compound: true },
+          { id: 'lowb_legpress', name: '45° Leg Press', warmupSets: '2 warm-ups', sets: '2 heavy sets', reps: '8–10', rest: '2.5 min', restSec: 150, rpe: 'RPE 8.5–9', cue: 'Deep knee flexion while keeping sacrum glued to seat pad.', compound: true },
+          { id: 'lowb_uni_ext', name: 'Unilateral Leg Extension', warmupSets: '1 light set', sets: '2 sets/leg', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'LEFT LEG FIRST to close the 0.20 kg segmental InBody gap; match reps on Right.' },
+          { id: 'lowb_seat_curl', name: 'Seated Leg Curl', warmupSets: '1 feeder set', sets: '3 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: 'Lean slightly forward over lap bar for peak hamstring stretch.' },
+          { id: 'lowb_calf', name: 'Standing Calf Raise', warmupSets: '1 set', sets: '3 heavy sets', reps: '8–10', rest: '90s', restSec: 90, rpe: 'RPE 9', cue: '2s pause at bottom stretch on every single rep.' }
         ]
       }
     ];
 
     /* ==========================================================================
-       STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       2. BACKWARD-COMPATIBLE LOCALSTORAGE MIGRATION & STATE PERSISTENCE
        ========================================================================== */
     function getDefaultState() {
       return {
@@ -2219,45 +2776,81 @@
         weightHistory: [
           { date: '2026-07-08', weight: 107.7, note: 'Prior InBody History' },
           { date: '2026-10-27', weight: 104.4, note: 'InBody 770 Baseline' },
-          { date: '2026-12-19', weight: 98.0, note: 'Current 98kg Milestone' }
+          { date: '2026-12-19', weight: 98.0, note: '98 kg Milestone' }
         ],
         proteinBoost: false,
         mealsCompleted: {},
         waterMl: 0,
-        habits: { steps: false, tea: false },
+        habits: { steps: false, tea: false, oil: false },
         dietNotes: '',
         totalPRsCount: 0,
-        exercises: {} // keyed by exercise.id -> { curW, curR, maxW, maxR, lastDate, history: [{date, w, r, e1rm}] }
+        waterReminder: {
+          start: '09:00',
+          end: '21:00',
+          intervalMin: 90,
+          amountMl: 450,
+          manualAmount: false
+        },
+        exercises: {}
       };
     }
 
-    let state = loadState();
+    function loadAndMigrateState() {
+      const defaults = getDefaultState();
+      let merged = { ...defaults };
 
-    function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        return Object.assign(getDefaultState(), parsed);
+        // Check all legacy & primary storage keys non-destructively
+        for (let i = LEGACY_KEYS.length - 1; i >= 0; i--) {
+          const key = LEGACY_KEYS[i];
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                merged = {
+                  ...merged,
+                  ...parsed,
+                  habits: { ...defaults.habits, ...(parsed.habits || {}) },
+                  waterReminder: { ...defaults.waterReminder, ...(parsed.waterReminder || {}) },
+                  mealsCompleted: { ...(merged.mealsCompleted || {}), ...(parsed.mealsCompleted || {}) },
+                  exercises: { ...(merged.exercises || {}), ...(parsed.exercises || {}) }
+                };
+                if (Array.isArray(parsed.weightHistory) && parsed.weightHistory.length > 0) {
+                  merged.weightHistory = parsed.weightHistory;
+                }
+              }
+            } catch (innerErr) {
+              // Ignore malformed legacy entry
+            }
+          }
+        }
       } catch (err) {
-        return getDefaultState();
+        console.warn('Storage read notice:', err);
       }
+
+      return merged;
     }
+
+    let state = loadAndMigrateState();
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const serialized = JSON.stringify(state);
+        // Save to both original key and new hub key so zero data is ever orphaned
+        localStorage.setItem(PRIMARY_STORAGE_KEY, serialized);
+        localStorage.setItem(MIRROR_STORAGE_KEY, serialized);
       } catch (err) {
-        console.warn('Storage quota warning:', err);
+        console.warn('Storage save notice:', err);
       }
     }
 
+    // Persist migrated state cleanly on boot
+    saveState();
+
     function todayISO() {
       const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function calcE1RM(w, r) {
@@ -2269,7 +2862,7 @@
     }
 
     /* ==========================================================================
-       TOAST & MODAL HELPERS
+       3. TOAST, CLIPBOARD FALLBACK & THEME SYSTEM
        ========================================================================== */
     function showToast(msg, isPR = false) {
       const container = document.getElementById('toast-container');
@@ -2281,12 +2874,47 @@
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.25s ease';
         setTimeout(() => el.remove(), 260);
-      }, isPR ? 3200 : 2300);
+      }, isPR ? 3300 : 2300);
     }
 
-    /* ==========================================================================
-       THEME SWITCHING (Stealth Suit Dark / Crisp Light)
-       ========================================================================== */
+    // iOS Safari + Standalone PWA Guaranteed Clipboard Helper
+    function copyToClipboardReliable(text, onSuccess) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          onSuccess();
+        }).catch(() => {
+          if (fallbackCopy()) onSuccess();
+          else showToast('📋 Long-press text box to Copy');
+        });
+      } else {
+        if (fallbackCopy()) onSuccess();
+        else showToast('📋 Long-press text box to Copy');
+      }
+    }
+
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
       const icon = document.getElementById('theme-icon');
@@ -2299,7 +2927,7 @@
       } else {
         icon.textContent = '🕷️';
         label.textContent = 'Stealth';
-        metaColor.setAttribute('content', '#F1F5F9');
+        metaColor.setAttribute('content', '#F8FAFC');
       }
     }
 
@@ -2307,11 +2935,11 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyTheme();
-      renderCharts();
+      if (state.activeTab === 'progress') renderCharts();
     });
 
     /* ==========================================================================
-       TAB NAVIGATION
+       4. TAB NAVIGATION & HEADER SNAPSHOT
        ========================================================================== */
     function switchTab(tabId) {
       state.activeTab = tabId;
@@ -2335,9 +2963,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    /* ==========================================================================
-       HEADER SNAPSHOT: WEIGHT LOGGER, FUEL PROGRESS & PR COUNTER
-       ========================================================================== */
     function countLoggedPRs() {
       let count = 0;
       Object.values(state.exercises).forEach(ex => {
@@ -2352,32 +2977,34 @@
         wInput.value = Number(state.currentWeight).toFixed(1);
       }
 
-      const delta = (state.currentWeight - 104.4).toFixed(1);
+      const deltaNum = state.currentWeight - 104.4;
+      const deltaStr = deltaNum.toFixed(1);
       const deltaEl = document.getElementById('header-weight-delta');
-      if (delta <= 0) {
-        deltaEl.textContent = `🔥 ${delta} kg`;
+      if (deltaNum <= 0) {
+        deltaEl.textContent = `🔥 ${deltaStr} kg`;
         deltaEl.style.background = 'var(--emerald-soft)';
         deltaEl.style.color = 'var(--emerald)';
       } else {
-        deltaEl.textContent = `+${delta} kg`;
+        deltaEl.textContent = `+${deltaStr} kg`;
         deltaEl.style.background = 'var(--amber-soft)';
         deltaEl.style.color = 'var(--amber)';
       }
 
-      // Meals & Calories calculation
       const totals = computeNutritionTotals();
-      document.getElementById('header-meals-text').textContent = `${totals.completedCount} / 6 Meals`;
-      document.getElementById('header-kcal-text').textContent = `${totals.curKcal.toLocaleString()} / ${totals.tarKcal.toLocaleString()} kcal`;
-      const pct = Math.min(100, Math.round((totals.curKcal / totals.tarKcal) * 100));
-      document.getElementById('header-meal-bar').style.width = `${pct}%`;
+      document.getElementById('header-meals-text').textContent = `🥩 ${totals.completedCount} / 6 Meals`;
+      document.getElementById('header-kcal-text').textContent = `${totals.curKcal.toLocaleString()} / ${totals.tarKcal.toLocaleString()} kcal • ${totals.curP}g P`;
+      const mealPct = Math.min(100, Math.round((totals.curKcal / totals.tarKcal) * 100));
+      document.getElementById('header-meal-bar').style.width = `${mealPct}%`;
 
-      // Water mini pill
-      document.getElementById('header-water-pill').textContent = `💧 ${(state.waterMl / 1000).toFixed(2).replace(/\.?0+$/, '') || '0.0'} / 4.0 L`;
+      // Hydration bar in top snapshot
+      document.getElementById('header-water-pill').textContent = `${(state.waterMl / 1000).toFixed(2)} / 4.00 L`;
+      const waterPct = Math.min(100, Math.round((state.waterMl / 4000) * 100));
+      document.getElementById('header-water-bar').style.width = `${waterPct}%`;
 
       // PR Counter
       document.getElementById('header-pr-count').textContent = countLoggedPRs();
 
-      // Sync Scorecard current weight
+      // Sync Progress tab scorecard weight
       const scWeight = document.getElementById('sc-cur-weight');
       if (scWeight) scWeight.textContent = Number(state.currentWeight).toFixed(1);
     }
@@ -2398,23 +3025,23 @@
       }
       saveState();
       updateHeaderSnapshot();
-      renderCharts();
-      const diff = (104.4 - state.currentWeight).toFixed(1);
-      showToast(`🕷️ Weight logged: ${state.currentWeight} kg (${diff} kg down from InBody!)`);
+      if (state.activeTab === 'progress') renderCharts();
+      const lost = (104.4 - state.currentWeight).toFixed(1);
+      showToast(`🕷️ Logged ${state.currentWeight} kg (${lost} kg down from InBody!)`);
     });
 
     /* ==========================================================================
-       TAB 1: FOOD, MACROS, HYDRATION & NOTES
+       5. TAB 1: NUTRITION, HYDRATION HUB & SMART WATER REMINDER (.ICS / REMINDERS)
        ========================================================================== */
     function getEffectiveMeal(m) {
-      if (m.id === 'm5' && state.proteinBoost) {
+      if (state.proteinBoost && (m.id === 'm2' || m.id === 'm5' || m.id === 'm6')) {
         return {
           ...m,
-          kcal: m.boostKcal,
-          p: m.boostP,
-          c: m.boostC,
-          f: m.boostF,
-          items: m.boostItems
+          kcal: m.boostKcal !== undefined ? m.boostKcal : m.kcal,
+          p: m.boostP !== undefined ? m.boostP : m.p,
+          c: m.boostC !== undefined ? m.boostC : m.c,
+          f: m.boostF !== undefined ? m.boostF : m.f,
+          items: m.boostItems || m.items
         };
       }
       return m;
@@ -2440,19 +3067,21 @@
         }
       });
 
-      // Match exact 2,336 kcal plan rounding when boost is off
-      if (!state.proteinBoost) tarKcal = 2336;
+      if (!state.proteinBoost) {
+        tarKcal = 2336;
+        tarP = 167;
+        tarC = 261;
+        tarF = 52;
+      }
 
       return { tarKcal, tarP, tarC, tarF, curKcal, curP, curC, curF, completedCount };
     }
 
     function renderFoodTab() {
-      // Protein boost button
       const boostBtn = document.getElementById('protein-boost-btn');
       boostBtn.classList.toggle('active', state.proteinBoost);
-      boostBtn.textContent = state.proteinBoost ? '⚡ 190g Protein Active' : 'Activate 190g P Mode';
+      boostBtn.textContent = state.proteinBoost ? '⚡ ~192g Protein Active' : 'Activate ~192g P Mode';
 
-      // Macro bars
       const t = computeNutritionTotals();
       document.getElementById('macro-kcal-cur').textContent = t.curKcal.toLocaleString();
       document.getElementById('macro-kcal-tar').textContent = t.tarKcal.toLocaleString();
@@ -2482,7 +3111,11 @@
         card.setAttribute('role', 'checkbox');
         card.setAttribute('aria-checked', String(done));
 
-        const itemsHtml = m.items.map(item => `<li>${item}</li>`).join('');
+        const itemsHtml = m.items.map(item => {
+          const isBoostLine = item.indexOf('⚡') === 0;
+          return `<li class="${isBoostLine ? 'boost-highlight' : ''}">${item}</li>`;
+        }).join('');
+
         card.innerHTML = `
           <div class="meal-top">
             <div class="meal-check-row">
@@ -2511,14 +3144,23 @@
         container.appendChild(card);
       });
 
-      // Hydration
+      // Hydration Hub & 8 x 500ml Bottle Indicators
       document.getElementById('water-liters-val').textContent = (state.waterMl / 1000).toFixed(2);
       document.getElementById('water-ml-val').textContent = state.waterMl.toLocaleString();
       document.getElementById('water-bar').style.width = `${Math.min(100, (state.waterMl / 4000) * 100)}%`;
 
+      const pipsContainer = document.getElementById('bottle-pips');
+      let pipsHtml = '';
+      for (let b = 1; b <= 8; b++) {
+        const filled = state.waterMl >= b * 500;
+        pipsHtml += `<div class="bottle-pip ${filled ? 'filled' : ''}" title="${b * 500} ml"></div>`;
+      }
+      pipsContainer.innerHTML = pipsHtml;
+
       // Habits
       document.getElementById('habit-steps').classList.toggle('checked', !!state.habits.steps);
       document.getElementById('habit-tea').classList.toggle('checked', !!state.habits.tea);
+      document.getElementById('habit-oil').classList.toggle('checked', !!state.habits.oil);
 
       // Notes
       const notesEl = document.getElementById('diet-notes-input');
@@ -2532,7 +3174,7 @@
       saveState();
       renderFoodTab();
       updateHeaderSnapshot();
-      showToast(state.proteinBoost ? '⚡ 190g Heavy-Lift Protein Mode ON' : '🥩 Classic 167g Protein Plan Restored');
+      showToast(state.proteinBoost ? '⚡ 98 kg Heavy-Lift Protein Fine-Tune ON (~192g P)' : '🥩 Classic 167g Protein Plan Active');
     });
 
     document.querySelectorAll('.btn-water').forEach(btn => {
@@ -2543,21 +3185,17 @@
         renderFoodTab();
         updateHeaderSnapshot();
         if (state.waterMl === 4000 && delta > 0) {
-          showToast('💧 4.0L Hydration Target Crushed!');
+          showToast('💧 4.00 L Hydration Goal Complete!');
         }
       });
     });
 
-    document.getElementById('habit-steps').addEventListener('click', () => {
-      state.habits.steps = !state.habits.steps;
-      saveState();
-      renderFoodTab();
-    });
-
-    document.getElementById('habit-tea').addEventListener('click', () => {
-      state.habits.tea = !state.habits.tea;
-      saveState();
-      renderFoodTab();
+    ['steps', 'tea', 'oil'].forEach(habitKey => {
+      document.getElementById(`habit-${habitKey}`).addEventListener('click', () => {
+        state.habits[habitKey] = !state.habits[habitKey];
+        saveState();
+        renderFoodTab();
+      });
     });
 
     document.getElementById('diet-notes-input').addEventListener('input', (e) => {
@@ -2565,34 +3203,296 @@
       saveState();
     });
 
-    // Reset Day Modal Flow
+    // Reset Day Modal
     const confirmModal = document.getElementById('confirm-modal');
-    document.getElementById('btn-reset-day').addEventListener('click', () => {
-      confirmModal.classList.add('open');
-    });
-    document.getElementById('modal-cancel').addEventListener('click', () => {
-      confirmModal.classList.remove('open');
-    });
+    const closeConfirmModal = () => confirmModal.classList.remove('open');
+    document.getElementById('btn-reset-day').addEventListener('click', () => confirmModal.classList.add('open'));
+    document.getElementById('modal-cancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('modal-close-x').addEventListener('click', closeConfirmModal);
     confirmModal.addEventListener('click', (e) => {
-      if (e.target === confirmModal) confirmModal.classList.remove('open');
+      if (e.target === confirmModal) closeConfirmModal();
     });
     document.getElementById('modal-confirm').addEventListener('click', () => {
       state.mealsCompleted = {};
       state.waterMl = 0;
-      state.habits = { steps: false, tea: false };
+      state.habits = { steps: false, tea: false, oil: false };
       saveState();
       renderFoodTab();
       updateHeaderSnapshot();
-      confirmModal.classList.remove('open');
-      showToast('🔄 Fresh day ready! All PRs & weights preserved.');
+      closeConfirmModal();
+      showToast('🔄 Day reset! Weights, PRs & notes preserved.');
     });
 
     /* ==========================================================================
-       TAB 2: HEAVY GYM SPLIT, WEIGHT & PR TRACKER + STICKY REST TIMER
+       6. SMART WATER REMINDER DRAWER & iOS .ICS / REMINDERS EXPORTER
+       ========================================================================== */
+    const waterModal = document.getElementById('water-reminder-modal');
+    const wrStartEl = document.getElementById('wr-start');
+    const wrEndEl = document.getElementById('wr-end');
+    const wrIntervalEl = document.getElementById('wr-interval');
+    const wrAmountEl = document.getElementById('wr-amount');
+
+    function parseTimeToMinutes(hhmm) {
+      const parts = (hhmm || '09:00').split(':');
+      const h = parseInt(parts[0], 10) || 0;
+      const m = parseInt(parts[1], 10) || 0;
+      return h * 60 + m;
+    }
+
+    function formatMinutes12h(totalMin) {
+      const norm = ((totalMin % 1440) + 1440) % 1440;
+      const h24 = Math.floor(norm / 60);
+      const m = norm % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function computeWaterReminderSlots() {
+      const wr = state.waterReminder;
+      const startMin = parseTimeToMinutes(wr.start);
+      let endMin = parseTimeToMinutes(wr.end);
+      if (endMin <= startMin) endMin = startMin + 60; // Guard against inverted range
+      const step = Math.max(30, parseInt(wr.intervalMin, 10) || 90);
+
+      const slots = [];
+      for (let t = startMin; t <= endMin && slots.length < 24; t += step) {
+        slots.push({
+          minutes: t,
+          hh: Math.floor(t / 60),
+          mm: t % 60,
+          label12h: formatMinutes12h(t)
+        });
+      }
+      return slots;
+    }
+
+    function autoSuggestAmountFor4L(slotsCount) {
+      if (slotsCount <= 0) return 500;
+      // Round up to clean 50ml increment so total meets/exceeds 4,000 ml
+      return Math.ceil((4000 / slotsCount) / 50) * 50;
+    }
+
+    function syncWaterReminderModalUI() {
+      const wr = state.waterReminder;
+      wrStartEl.value = wr.start || '09:00';
+      wrEndEl.value = wr.end || '21:00';
+      wrIntervalEl.value = String(wr.intervalMin || 90);
+
+      const slots = computeWaterReminderSlots();
+      if (!wr.manualAmount) {
+        wr.amountMl = autoSuggestAmountFor4L(slots.length);
+      }
+      if (document.activeElement !== wrAmountEl) {
+        wrAmountEl.value = wr.amountMl;
+      }
+
+      const totalVol = slots.length * (parseInt(wr.amountMl, 10) || 450);
+      document.getElementById('wr-summary-badge').textContent = `${slots.length} slots • ${totalVol.toLocaleString()} ml/day`;
+
+      const previewEl = document.getElementById('wr-slots-preview');
+      previewEl.innerHTML = slots.map(s => `<span class="slot-chip">${s.label12h} • ${wr.amountMl} ml</span>`).join('');
+    }
+
+    document.getElementById('btn-open-water-reminder').addEventListener('click', () => {
+      syncWaterReminderModalUI();
+      waterModal.classList.add('open');
+    });
+
+    document.getElementById('water-modal-close').addEventListener('click', () => {
+      waterModal.classList.remove('open');
+    });
+
+    waterModal.addEventListener('click', (e) => {
+      if (e.target === waterModal) waterModal.classList.remove('open');
+    });
+
+    [wrStartEl, wrEndEl, wrIntervalEl].forEach(el => {
+      el.addEventListener('change', () => {
+        state.waterReminder.start = wrStartEl.value || '09:00';
+        state.waterReminder.end = wrEndEl.value || '21:00';
+        state.waterReminder.intervalMin = parseInt(wrIntervalEl.value, 10) || 90;
+        if (!state.waterReminder.manualAmount) {
+          const slots = computeWaterReminderSlots();
+          state.waterReminder.amountMl = autoSuggestAmountFor4L(slots.length);
+        }
+        saveState();
+        syncWaterReminderModalUI();
+      });
+    });
+
+    wrAmountEl.addEventListener('input', () => {
+      const val = parseInt(wrAmountEl.value, 10);
+      if (!isNaN(val) && val >= 50) {
+        state.waterReminder.amountMl = val;
+        state.waterReminder.manualAmount = true;
+        saveState();
+        syncWaterReminderModalUI();
+      }
+    });
+
+    document.getElementById('wr-auto-calc').addEventListener('click', () => {
+      state.waterReminder.manualAmount = false;
+      const slots = computeWaterReminderSlots();
+      state.waterReminder.amountMl = autoSuggestAmountFor4L(slots.length);
+      wrAmountEl.value = state.waterReminder.amountMl;
+      saveState();
+      syncWaterReminderModalUI();
+      showToast(`⚡ Auto-fitted: ${state.waterReminder.amountMl} ml × ${slots.length} slots`);
+    });
+
+    // RFC 5545 Compliant .ics Builder with Local Floating Time, RRULE:FREQ=DAILY & VALARM Pop-Up
+    function generateWaterICSContent() {
+      const slots = computeWaterReminderSlots();
+      const amount = parseInt(state.waterReminder.amountMl, 10) || 450;
+      const now = new Date();
+      const pad2 = (n) => String(n).padStart(2, '0');
+
+      const yyyy = now.getFullYear();
+      const mm = pad2(now.getMonth() + 1);
+      const dd = pad2(now.getDate());
+      const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Ramadans Workout//Water Reminder//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:Ramadan Hydration (4.0L)'
+      ];
+
+      slots.forEach((s, index) => {
+        const slotNum = index + 1;
+        const startH = pad2(s.hh);
+        const startM = pad2(s.mm);
+        const endTotal = s.minutes + 5;
+        const endH = pad2(Math.floor(endTotal / 60) % 24);
+        const endM = pad2(endTotal % 60);
+
+        const dtStart = `${yyyy}${mm}${dd}T${startH}${startM}00`;
+        const dtEnd = `${yyyy}${mm}${dd}T${endH}${endM}00`;
+        const uid = `ramadan-water-slot-${slotNum}-${startH}${startM}@ramadansworkout.local`;
+
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          'RRULE:FREQ=DAILY',
+          'TRANSP:TRANSPARENT',
+          `SUMMARY:💧 Drink ${amount}ml Water (Slot ${slotNum}/${slots.length})`,
+          'DESCRIPTION:Stay hydrated for heavy lifts — Ramadan\'s workout (to make Shahenda proud!)',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT0M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:💧 Drink ${amount}ml Water`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    // Primary iOS WebKit Direct Calendar Sheet Trigger (data:text/calendar URI opens native "Add All X Events")
+    document.getElementById('btn-export-ics-direct').addEventListener('click', () => {
+      const icsContent = generateWaterICSContent();
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (isIOS) {
+        const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+        window.location.href = dataUri;
+        showToast('📲 Opening iPhone Calendar "Add All Events"...');
+      } else {
+        // MacBook / Desktop direct .ics download (opens Apple Calendar cleanly)
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ramadan-water-reminders.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📅 Downloaded ramadan-water-reminders.ics — open to add alerts!');
+      }
+    });
+
+    // Secondary Web Share API (.ics file share) + Download Fallback
+    document.getElementById('btn-share-ics-file').addEventListener('click', async () => {
+      const icsContent = generateWaterICSContent();
+      const file = new File([icsContent], 'ramadan-water-reminders.ics', { type: 'text/calendar' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: "Ramadan's workout — 4.0L Water Alerts",
+            text: 'Daily recurring hydration reminders',
+            files: [file]
+          });
+          showToast('📤 Shared .ics hydration schedule!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ramadan-water-reminders.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Saved ramadan-water-reminders.ics');
+    });
+
+    // Apple Reminders Multi-Line Checklist Copy
+    document.getElementById('btn-copy-reminders-list').addEventListener('click', () => {
+      const slots = computeWaterReminderSlots();
+      const amount = parseInt(state.waterReminder.amountMl, 10) || 450;
+      const checklist = slots.map((s, idx) =>
+        `💧 ${s.label12h} — Drink ${amount} ml Water (${idx + 1}/${slots.length})`
+      ).join('\n');
+
+      copyToClipboardReliable(checklist, () => {
+        showToast('📋 Hydration checklist copied! Paste into iPhone Reminders');
+      });
+    });
+
+    /* ==========================================================================
+       7. TAB 2: HEAVY GYM SPLIT, PR TRACKER & WEB AUDIO REST TIMER
        ========================================================================== */
     let timerInterval = null;
     let timerSecondsLeft = 0;
-    let timerPaused = false;
+
+    function playRestCompleteBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.18, 0.36].forEach((delay, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = idx === 2 ? 880 : 660;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.15);
+        });
+      } catch (e) {
+        // Silent if audio locked
+      }
+    }
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -2604,58 +3504,48 @@
       const disp = document.getElementById('timer-display');
       const bar = document.getElementById('timer-bar');
       disp.textContent = formatTime(timerSecondsLeft);
-      disp.classList.toggle('running', timerSecondsLeft > 0 && !timerPaused);
-      if (timerSecondsLeft === 0 && timerInterval === null) {
-        disp.classList.remove('running');
-      }
-      bar.classList.remove('timer-Sticky-done');
+      disp.classList.toggle('running', timerSecondsLeft > 0);
+      bar.classList.remove('timer-finished');
     }
 
     function startRestTimer(seconds) {
       if (timerInterval) clearInterval(timerInterval);
-      timerSecondsLeft = seconds;
-      timerPaused = false;
+      timerSecondsLeft = Math.max(5, seconds);
       document.getElementById('timer-display').classList.remove('finished');
       updateTimerUI();
 
       timerInterval = setInterval(() => {
-        if (!timerPaused) {
-          timerSecondsLeft--;
+        timerSecondsLeft--;
+        if (timerSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerSecondsLeft = 0;
+          const disp = document.getElementById('timer-display');
+          const bar = document.getElementById('timer-bar');
+          disp.textContent = 'GO! 🔥';
+          disp.classList.remove('running');
+          disp.classList.add('finished');
+          bar.classList.add('timer-finished');
+          playRestCompleteBeep();
+          showToast('🔥 Rest Complete — Time for your next heavy set!');
+        } else {
           updateTimerUI();
-          if (timerSecondsLeft <= 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            timerSecondsLeft = 0;
-            const disp = document.getElementById('timer-display');
-            const bar = document.getElementById('timer-bar');
-            disp.textContent = 'GO! 🔥';
-            disp.classList.remove('running');
-            disp.classList.add('finished');
-            bar.classList.add('timer-Sticky-done');
-            showToast('🔥 Rest Complete — Crush your next heavy set!');
-          }
         }
       }, 1000);
     }
 
     document.querySelectorAll('.btn-timer[data-sec]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        startRestTimer(parseInt(btn.dataset.sec, 10));
-      });
+      btn.addEventListener('click', () => startRestTimer(parseInt(btn.dataset.sec, 10)));
     });
 
-    document.getElementById('timer-pause-btn').addEventListener('click', () => {
-      if (timerSecondsLeft > 0) {
-        timerPaused = !timerPaused;
-        updateTimerUI();
-      }
+    document.getElementById('timer-plus30-btn').addEventListener('click', () => {
+      startRestTimer(timerSecondsLeft + 30);
     });
 
     document.getElementById('timer-reset-btn').addEventListener('click', () => {
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = null;
       timerSecondsLeft = 0;
-      timerPaused = false;
       document.getElementById('timer-display').classList.remove('finished', 'running');
       updateTimerUI();
     });
@@ -2675,7 +3565,6 @@
     }
 
     function renderGymTab() {
-      // Day selector pills
       const tabsWrap = document.getElementById('gym-day-tabs');
       tabsWrap.innerHTML = '';
       WORKOUT_SPLIT.forEach(day => {
@@ -2692,16 +3581,14 @@
 
       const activeDay = WORKOUT_SPLIT.find(d => d.id === state.activeGymDay) || WORKOUT_SPLIT[0];
 
-      // Banner
       document.getElementById('active-day-banner').innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-          <h2 style="font-size:1.06rem; font-weight:900;">${activeDay.emoji} ${activeDay.title}</h2>
-          <span class="badge badge-upgrade">Mechanical Tension Protocol</span>
+          <h2 style="font-size:1.03rem; font-weight:900;">${activeDay.emoji} ${activeDay.title}</h2>
+          <span class="badge badge-upgrade">Heavy Tension</span>
         </div>
-        <div style="font-size:0.82rem; color:var(--text-secondary);"><strong>🔥 Mandatory Ramp-Up Warm-Up:</strong> ${activeDay.warmup}</div>
+        <div style="font-size:0.81rem; color:var(--text-secondary);"><strong>🔥 Ramp-Up Warm-Up:</strong> ${activeDay.warmup}</div>
       `;
 
-      // Exercises Grid
       const exContainer = document.getElementById('exercises-container');
       exContainer.innerHTML = '';
 
@@ -2711,81 +3598,91 @@
         card.className = 'exercise-card';
         card.id = `card-${ex.id}`;
 
+        const hasPR = parseFloat(rec.maxW) > 0;
         const e1rm = calcE1RM(rec.maxW || rec.curW, rec.maxR || rec.curR);
-        const prBadgeHtml = parseFloat(rec.maxW) > 0
-          ? `<span class="badge badge-blue">🏆 PR: ${rec.maxW}kg${rec.maxR ? ' × ' + rec.maxR : ''}</span>`
-          : `<span class="badge" style="background:var(--bg-elevated); color:var(--text-muted); border:1px solid var(--border);">No PR Yet</span>`;
+
+        // Calculate strength gain vs first logged baseline set
+        let gainText = '';
+        if (rec.history && rec.history.length >= 2) {
+          const startW = parseFloat(rec.history[0].w) || 0;
+          const bestW = parseFloat(rec.maxW) || parseFloat(rec.curW) || 0;
+          const diffW = Math.round((bestW - startW) * 10) / 10;
+          if (diffW > 0) gainText = ` • 📈 +${diffW} kg vs start`;
+        }
+
+        const prBadgeHtml = hasPR
+          ? `<span class="badge badge-blue">🕷️ PR: ${rec.maxW} kg${rec.maxR ? ' × ' + rec.maxR : ''}</span>`
+          : `<span class="badge" style="background:var(--bg-elevated); color:var(--text-muted); border:1px solid var(--border);">Set PR</span>`;
 
         const lastLoggedText = rec.history && rec.history.length > 0
-          ? `Last: ${rec.history[rec.history.length - 1].w}kg × ${rec.history[rec.history.length - 1].r || '-'} (${rec.history[rec.history.length - 1].date})${e1rm ? ' • e1RM ' + e1rm + 'kg' : ''}`
-          : 'Auto-saves as you type • Tap Log Set to record history & check PR';
+          ? `Last: ${rec.history[rec.history.length - 1].w} kg × ${rec.history[rec.history.length - 1].r || '-'} (${rec.history[rec.history.length - 1].date})${e1rm ? ' • e1RM ' + e1rm + ' kg' : ''}${gainText}`
+          : 'Auto-saves on input • Tap Log Set / Save PR to chart progression';
 
         card.innerHTML = `
           <div>
             <div class="ex-header">
-              <div style="display:flex; gap:10px; align-items:flex-start;">
+              <div style="display:flex; gap:10px; align-items:flex-start; min-width:0;">
                 <span class="ex-num">${idx + 1}</span>
-                <div class="ex-title-wrap">
+                <div style="min-width:0;">
                   <div class="ex-name">${ex.name}</div>
                 </div>
               </div>
-              <div id="pr-pill-${ex.id}">${prBadgeHtml}</div>
+              <div style="flex-shrink:0;">${prBadgeHtml}</div>
             </div>
 
             <div class="ex-tags">
-              <span class="ex-tag">Warm-up: ${ex.warmupSets}</span>
-              <span class="ex-tag heavy">${ex.sets} × ${ex.reps} reps</span>
-              <span class="ex-tag">⏱️ ${ex.rest} rest</span>
+              <span class="ex-tag">${ex.warmupSets}</span>
+              <span class="ex-tag heavy">${ex.sets} • ${ex.reps} reps</span>
+              <span class="ex-tag">⏱️ ${ex.rest}</span>
               <span class="ex-tag">🎯 ${ex.rpe}</span>
             </div>
 
-            <div class="ex-cue" style="margin-top:10px;">💡 ${ex.cue}</div>
+            <div class="ex-cue" style="margin-top:9px;">💡 ${ex.cue}</div>
           </div>
 
           <div class="lift-logger-box">
             <div class="logger-row-grid">
-              <!-- Current Working Weight & Reps -->
+              <!-- Current Working Weight + Reps -->
               <div class="logger-group">
-                <div class="logger-group-label"><span>💪 Current Working</span></div>
+                <div class="logger-group-label"><span>💪 Current Weight &amp; Reps</span></div>
                 <div class="dual-inputs">
                   <div class="mini-field">
                     <input type="number" inputmode="decimal" step="0.5" placeholder="0" value="${rec.curW}" data-ex="${ex.id}" data-field="curW" aria-label="${ex.name} Current Weight kg" />
                     <span>kg</span>
                   </div>
                   <div class="mini-field">
-                    <input type="number" inputmode="numeric" step="1" placeholder="Reps" value="${rec.curR}" data-ex="${ex.id}" data-field="curR" aria-label="${ex.name} Current Reps" />
+                    <input type="number" inputmode="numeric" step="1" placeholder="Reps" value="${rec.curR}" data-ex="${ex.id}" data-field="curR" aria-label="${ex.name} Reps" />
                     <span>r</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Max Weight / PR & Reps -->
+              <!-- Max Weight / PR -->
               <div class="logger-group pr-box">
-                <div class="logger-group-label"><span>🕷️ Max / PR</span></div>
-                <div class="dual-inputs">
-                  <div class="mini-field">
-                    <input type="number" inputmode="decimal" step="0.5" placeholder="0" value="${rec.maxW}" data-ex="${ex.id}" data-field="maxW" aria-label="${ex.name} Max PR Weight kg" />
-                    <span>kg</span>
-                  </div>
-                  <div class="mini-field">
-                    <input type="number" inputmode="numeric" step="1" placeholder="Reps" value="${rec.maxR}" data-ex="${ex.id}" data-field="maxR" aria-label="${ex.name} Max PR Reps" />
-                    <span>r</span>
-                  </div>
+                <div class="logger-group-label"><span>🔥 Max / PR (kg)</span></div>
+                <div class="mini-field">
+                  <input type="number" inputmode="decimal" step="0.5" placeholder="0" value="${rec.maxW}" data-ex="${ex.id}" data-field="maxW" aria-label="${ex.name} Max Weight PR kg" />
+                  <span>kg</span>
                 </div>
               </div>
             </div>
 
             <div class="logger-actions">
-              <div class="last-log-text" id="last-log-${ex.id}">${lastLoggedText}</div>
-              <button class="btn-log-set" data-log-ex="${ex.id}">🔥 Log / PR</button>
+              <div class="quick-rest-pills">
+                <button class="btn-ex-rest" data-quick-rest="90">⏱️ 90s</button>
+                <button class="btn-ex-rest" data-quick-rest="120">2:00</button>
+                <button class="btn-ex-rest" data-quick-rest="180">3:00</button>
+              </div>
+              <button class="btn-log-set" data-log-ex="${ex.id}">🔥 Log Set / Save PR</button>
             </div>
+            <div class="last-log-text">${lastLoggedText}</div>
           </div>
         `;
 
         exContainer.appendChild(card);
       });
 
-      // Attach auto-save input listeners
+      // Auto-save inputs immediately
       exContainer.querySelectorAll('input[data-ex]').forEach(inp => {
         inp.addEventListener('input', () => {
           const exId = inp.dataset.ex;
@@ -2797,21 +3694,26 @@
         });
       });
 
-      // Attach Log / PR Check buttons
-      exContainer.querySelectorAll('button[data-log-ex]').forEach(btn => {
+      // Quick per-card rest timer buttons
+      exContainer.querySelectorAll('button[data-quick-rest]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const exId = btn.dataset.logEx;
-          handleExerciseLog(exId);
+          const sec = parseInt(btn.dataset.quickRest, 10);
+          startRestTimer(sec);
+          showToast(`⏱️ Rest timer started (${formatTime(sec)})`);
         });
       });
 
-      // Finisher Card
+      // Log Set / Save PR buttons
+      exContainer.querySelectorAll('button[data-log-ex]').forEach(btn => {
+        btn.addEventListener('click', () => handleExerciseLog(btn.dataset.logEx));
+      });
+
       document.getElementById('day-finisher-card').innerHTML = `
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+        <div style="display:flex; align-items:center; gap:9px; margin-bottom:4px;">
           <span style="font-size:1.15rem;">🕸️</span>
-          <h3 style="font-size:0.95rem; font-weight:800;">Daily Core & Conditioning Protocol</h3>
+          <h3 style="font-size:0.94rem; font-weight:800;">Conditioning &amp; Recovery Note</h3>
         </div>
-        <p style="font-size:0.84rem; color:var(--text-secondary);">${activeDay.finisher}</p>
+        <p style="font-size:0.83rem; color:var(--text-secondary);">${activeDay.finisher}</p>
       `;
     }
 
@@ -2823,7 +3725,7 @@
       const prevMaxR = parseInt(rec.maxR, 10) || 0;
 
       if (isNaN(curW) || curW <= 0) {
-        showToast('⚠️ Enter your Current Weight (kg) first');
+        showToast('⚠️ Enter Current Weight (kg) first');
         return;
       }
 
@@ -2844,8 +3746,7 @@
         r: curR,
         e1rm: calcE1RM(curW, curR)
       });
-      // Keep history lean (max 40 entries per exercise)
-      if (rec.history.length > 40) rec.history = rec.history.slice(-40);
+      if (rec.history.length > 45) rec.history = rec.history.slice(-45);
 
       saveState();
       renderGymTab();
@@ -2854,15 +3755,15 @@
       const cardEl = document.getElementById(`card-${exId}`);
       if (cardEl && isNewPR) {
         cardEl.classList.add('pr-flash');
-        setTimeout(() => cardEl.classList.remove('pr-flash'), 1800);
-        showToast(`🕷️ NEW PERSONAL RECORD! ${curW} kg × ${curR} reps!`, true);
+        setTimeout(() => cardEl.classList.remove('pr-flash'), 2000);
+        showToast(`🕷️🔥 NEW PR! ${curW} kg × ${curR} reps — Shahenda will be proud!`, true);
       } else {
         showToast(`✅ Logged ${curW} kg × ${curR} reps`);
       }
     }
 
     /* ==========================================================================
-       TAB 3: VISUAL SVG CHARTS (BODYWEIGHT & STRENGTH PROGRESSION)
+       8. TAB 3: INTERACTIVE SVG CHARTS
        ========================================================================== */
     function populateExerciseDropdown() {
       const sel = document.getElementById('exercise-chart-select');
@@ -2876,7 +3777,7 @@
           const opt = document.createElement('option');
           opt.value = ex.id;
           const rec = state.exercises[ex.id];
-          const tag = rec && rec.maxW ? ` (PR: ${rec.maxW}kg)` : '';
+          const tag = rec && rec.maxW ? ` (PR: ${rec.maxW} kg)` : '';
           opt.textContent = `${ex.name}${tag}`;
           group.appendChild(opt);
         });
@@ -2892,12 +3793,12 @@
 
     function renderLineSVG(points, colorHex, unitLabel) {
       if (!points || points.length === 0) {
-        return `<div style="padding:26px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">No data points yet.</div>`;
+        return `<div style="padding:26px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">No data points logged yet.</div>`;
       }
 
       const width = 680;
-      const height = 210;
-      const padL = 46, padR = 26, padT = 26, padB = 36;
+      const height = 215;
+      const padL = 48, padR = 26, padT = 28, padB = 36;
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
@@ -2908,7 +3809,7 @@
         minV = Math.max(0, minV - 2);
         maxV = maxV + 2;
       } else {
-        const spread = (maxV - minV) * 0.18;
+        const spread = (maxV - minV) * 0.2;
         minV = Math.max(0, minV - spread);
         maxV = maxV + spread;
       }
@@ -2918,7 +3819,6 @@
         : padL + (i / (points.length - 1)) * plotW;
       const getY = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
 
-      // Horizontal grid lines
       let gridHtml = '';
       for (let g = 0; g <= 3; g++) {
         const gv = minV + (g / 3) * (maxV - minV);
@@ -2929,15 +3829,13 @@
         `;
       }
 
-      // Path & Area
       const coords = points.map((p, idx) => ({ x: getX(idx), y: getY(p.val), ...p }));
       const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
       const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${padT + plotH} L ${coords[0].x.toFixed(1)} ${padT + plotH} Z`;
-
       const gradId = 'grad_' + Math.random().toString(36).substring(2, 8);
 
       const dotsHtml = coords.map((c, idx) => {
-        const showLabel = coords.length <= 8 || idx === 0 || idx === coords.length - 1 || idx % Math.ceil(coords.length / 6) === 0;
+        const showLabel = coords.length <= 7 || idx === 0 || idx === coords.length - 1 || idx % Math.ceil(coords.length / 5) === 0;
         return `
           <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="${colorHex}" stroke="var(--bg-card)" stroke-width="2" />
           ${showLabel ? `<text x="${c.x.toFixed(1)}" y="${c.y - 10}" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="800">${c.val}${unitLabel}</text>` : ''}
@@ -2946,10 +3844,10 @@
       }).join('');
 
       return `
-        <svg viewBox="0 0 ${width} ${height}" width="100%" height="auto" role="img" aria-label="Progression Chart">
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="auto" role="img" aria-label="Progress Line Chart">
           <defs>
             <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${colorHex}" stop-opacity="0.32" />
+              <stop offset="0%" stop-color="${colorHex}" stop-opacity="0.30" />
               <stop offset="100%" stop-color="${colorHex}" stop-opacity="0.0" />
             </linearGradient>
           </defs>
@@ -2967,18 +3865,17 @@
 
       const pts = state.weightHistory.map(entry => ({
         val: Number(entry.weight),
-        label: entry.date.slice(5) // MM-DD
+        label: entry.date.slice(5)
       }));
       container.innerHTML = renderLineSVG(pts, '#E23636', 'kg');
 
-      // Weight chips with delete support (keep at least 1 entry)
       chipsWrap.innerHTML = '';
       state.weightHistory.forEach((entry, idx) => {
         const chip = document.createElement('div');
         chip.className = 'weight-chip';
         chip.innerHTML = `
           <span>${entry.date}: <strong>${entry.weight} kg</strong></span>
-          ${state.weightHistory.length > 1 ? `<button title="Delete entry" data-del-w="${idx}">×</button>` : ''}
+          ${state.weightHistory.length > 1 ? `<button title="Delete entry" data-del-w="${idx}" aria-label="Delete weight entry">×</button>` : ''}
         `;
         chipsWrap.appendChild(chip);
       });
@@ -3005,8 +3902,8 @@
         container.innerHTML = `
           <div style="padding:24px 14px; text-align:center;">
             <div style="font-size:1.4rem; margin-bottom:6px;">🕷️</div>
-            <div style="font-weight:800; font-size:0.92rem; margin-bottom:4px;">No Sets Logged Yet for This Exercise</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">Head to the <strong>🕷️ Heavy Gym</strong> tab, enter your Current Weight & Reps, and tap <strong>🔥 Log / PR</strong> to build your strength curve!</div>
+            <div style="font-weight:800; font-size:0.92rem; margin-bottom:4px;">No Logged Sets Yet for This Lift</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Open the <strong>🕷️ Gym</strong> tab, enter your Current Weight &amp; Reps, and tap <strong>🔥 Log Set / Save PR</strong> to plot your strength &amp; Est. 1RM curve.</div>
           </div>
         `;
         return;
@@ -3026,63 +3923,28 @@
       const bestE1RM = calcE1RM(rec.maxW || rec.curW, rec.maxR || rec.curR);
       container.innerHTML = `
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; font-size:0.8rem; font-weight:700; color:var(--text-secondary);">
-          <span>Working Weight Progression (kg)</span>
-          <span style="color:#60A5FA;">🏆 All-Time PR: ${rec.maxW || rec.curW} kg ${rec.maxR ? '× ' + rec.maxR : ''} (Est. 1RM: ${bestE1RM} kg)</span>
+          <span>Logged Working Weight (kg)</span>
+          <span style="color:#60A5FA;">🕷️ Max PR: ${rec.maxW || rec.curW} kg ${rec.maxR ? '× ' + rec.maxR : ''} (Est. 1RM: ${bestE1RM} kg)</span>
         </div>
         ${renderLineSVG(pts, '#2563EB', 'kg')}
       `;
-    }
-
-    function renderCompoundComparisonBars() {
-      const wrap = document.getElementById('compound-bars-container');
-      const compounds = [];
-      WORKOUT_SPLIT.forEach(d => {
-        d.exercises.forEach(ex => {
-          if (ex.compound) compounds.push(ex);
-        });
-      });
-
-      let maxLoadAcrossAll = 100;
-      compounds.forEach(ex => {
-        const r = state.exercises[ex.id];
-        if (r) {
-          maxLoadAcrossAll = Math.max(maxLoadAcrossAll, parseFloat(r.maxW) || 0, parseFloat(r.curW) || 0);
-        }
-      });
-
-      wrap.innerHTML = compounds.map(ex => {
-        const r = state.exercises[ex.id] || {};
-        const cur = parseFloat(r.curW) || 0;
-        const max = Math.max(cur, parseFloat(r.maxW) || 0);
-        const pct = max > 0 ? Math.min(100, Math.round((max / maxLoadAcrossAll) * 100)) : 0;
-
-        return `
-          <div class="comp-bar-row">
-            <div class="comp-bar-top">
-              <span>${ex.name}</span>
-              <span style="color:var(--text-muted);">Now: <strong style="color:var(--text-main);">${cur || '—'} kg</strong> • PR: <strong style="color:var(--crimson);">${max || '—'} kg</strong></span>
-            </div>
-            <div class="progress-track" style="height:8px;">
-              <div class="progress-fill" style="width:${pct}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
     function renderCharts() {
       populateExerciseDropdown();
       renderWeightChart();
       renderStrengthSVGChart();
-      renderCompoundComparisonBars();
     }
 
     /* ==========================================================================
-       TAB 4: ONE-TAP AI COACHING PROMPT GENERATOR & BACKUP TOOLS
+       9. TAB 4: 1-TAP AI COACHING PROMPT & BACKUP HUB
        ========================================================================== */
     function buildAIPromptText() {
       const t = computeNutritionTotals();
       const delta = (state.currentWeight - 104.4).toFixed(1);
+      const slots = computeWaterReminderSlots();
+      const wr = state.waterReminder;
+
       const weightLogLines = state.weightHistory
         .map(w => `  - ${w.date}: ${w.weight} kg${w.note ? ' (' + w.note + ')' : ''}`)
         .join('\n');
@@ -3093,60 +3955,42 @@
         day.exercises.forEach(ex => {
           const r = state.exercises[ex.id] || {};
           const curStr = r.curW ? `${r.curW} kg × ${r.curR || '?'} reps` : 'Not logged yet';
-          const prStr = r.maxW ? `${r.maxW} kg × ${r.maxR || '?'} reps (Est. 1RM: ${calcE1RM(r.maxW, r.maxR)} kg)` : 'No PR logged';
-          let recentStr = '';
+          const prStr = r.maxW ? `${r.maxW} kg${r.maxR ? ' × ' + r.maxR + ' reps' : ''} (Est. 1RM: ${calcE1RM(r.maxW, r.maxR || r.curR)} kg)` : 'No PR logged';
+          let trendStr = '';
           if (r.history && r.history.length > 1) {
             const recent = r.history.slice(-3).map(h => `${h.w}kg×${h.r}`).join(' → ');
-            recentStr = ` | Trend: [${recent}]`;
+            trendStr = ` | Recent: [${recent}]`;
           }
-          workoutLines += `- **${ex.name}** (${ex.sets} × ${ex.reps}): Current = ${curStr} | Max PR = ${prStr}${recentStr}\n`;
+          workoutLines += `- **${ex.name}** (${ex.sets}, ${ex.reps} reps): Current = ${curStr} | Max PR = ${prStr}${trendStr}\n`;
         });
       });
 
-      return `Act as my Elite Strength & Conditioning Coach (CSCS), Sports Nutritionist, and Body Recomposition Specialist. Here is my latest live data exported from my Spider-Recomp Hub on ${todayISO()}—please analyze my strength progression, fat-loss pace, and recovery, and tell me exact adjustments for my next training/nutrition block:
+      return `Act as my Elite Strength & Conditioning Coach (CSCS), Sports Nutritionist, and Body Recomposition Specialist. Here is my latest live data exported from "Ramadan's workout" on ${todayISO()} — please analyze my strength progression, fat-loss pace, lower-body symmetry, and recovery, and recommend exact updates for my next block:
 
-## 1. Body Recomposition Status (Ahmed Ramadan, Age 21, Height 167 cm)
-- **Oct 27, 2026 InBody 770 Baseline**: 104.4 kg | 34.0 kg Skeletal Muscle Mass (SMI 9.0 kg/m²) | 44.0 kg Body Fat Mass (42.1% PBF) | 209.4 cm² Visceral Fat | 1,675 kcal BMR | Segmental Leg Lean Lag: Right Leg 9.01 kg (93.6%), Left Leg 8.81 kg (91.5%) vs Arms 103.6–107.3%.
-- **Current Bodyweight**: ${state.currentWeight} kg (${delta} kg change from Oct 27 InBody scan)
+## 1. Body Recomposition Snapshot (Ahmed Ramadan, Age 21, Height 167 cm)
+- **Oct 27, 2026 InBody 770 Baseline**: 104.4 kg | SMM 34.0 kg (SMI 9.0 kg/m²) | Body Fat Mass 44.0 kg (42.1% PBF) | Visceral Fat 209.4 cm² | BMR 1,675 kcal | Segmental Lean: Left Arm 3.71 kg (107.3%), Right Arm 3.59 kg (103.6%), Trunk 28.3 kg (102.7%), Right Leg 9.01 kg (93.6%), Left Leg 8.81 kg (91.5% — Priority Catch-Up).
+- **Current Bodyweight**: ${state.currentWeight} kg (${delta} kg vs Oct 27 InBody scan)
 - **Bodyweight History**:
 ${weightLogLines}
 
-## 2. Current Nutrition, Hydration & Daily Habits Snapshot
-- **Active Macro Target**: ${t.tarKcal} kcal | ${t.tarP}g Protein | ${t.tarC}g Carbs | ${t.tarF}g Fat (${state.proteinBoost ? '98kg 190g Protein Fine-Tune Mode ON' : 'Standard 167g Protein Plan'})
+## 2. Nutrition, 4.0L Hydration & Daily Standards
+- **Active Macro Target**: ${t.tarKcal} kcal | ${t.tarP}g Protein | ${t.tarC}g Carbs | ${t.tarF}g Fat (${state.proteinBoost ? '98 kg Heavy-Lift Protein Fine-Tune ~192g P ON' : 'Base 6-Meal 167g P Plan'})
 - **Today's Logged Intake**: ${t.completedCount}/6 Meals (${t.curKcal} kcal | ${t.curP}g P | ${t.curC}g C | ${t.curF}g F)
-- **Hydration Today**: ${(state.waterMl / 1000).toFixed(2)} L / 4.00 L target
-- **Daily Habits**: 8,000+ Steps = ${state.habits.steps ? 'Completed ✅' : 'Pending'} | Green Tea 2x = ${state.habits.tea ? 'Completed ✅' : 'Pending'}
-- **Personal Diet, Hunger & Energy Notes**:
-${state.dietNotes ? state.dietNotes.trim() : 'No issues noted—energy and adherence steady.'}
+- **Hydration Today**: ${(state.waterMl / 1000).toFixed(2)} L / 4.00 L (${state.waterMl} ml)
+- **iPhone Water Reminder Schedule**: ${wr.start} to ${wr.end} every ${wr.intervalMin} min (${slots.length} slots × ${wr.amountMl} ml = ${slots.length * wr.amountMl} ml/day)
+- **Daily Standards**: 8,000+ Steps = ${state.habits.steps ? 'Done ✅' : 'Pending'} | Green Tea 2x = ${state.habits.tea ? 'Done ✅' : 'Pending'} | Zero-Oil Carbs/Min-Oil Protein = ${state.habits.oil ? 'Done ✅' : 'Pending'}
+- **Daily Diet & Energy Notes**:
+${state.dietNotes ? state.dietNotes.trim() : 'No issues noted — adherence and gym energy solid.'}
 
-## 3. Heavy 5-Day Gym Split — Current Working Weights & Max PRs (Total PRs Logged: ${countLoggedPRs()})
+## 3. 5-Day Heavy Mechanical-Tension Split — Current Weights & Max PRs (PRs Hit: ${countLoggedPRs()})
 ${workoutLines}
-## 4. Coaching Questions for My Next Update
-1. Based on my latest bodyweight (${state.currentWeight} kg) and lifting numbers above, which lifts are progressing on schedule and where should I adjust volume, rep ranges, or exercise selection (especially for lower-body symmetry)?
-2. Should my daily calories (${t.tarKcal} kcal), protein (${t.tarP}g), or pre/post-workout carbs stay as-is or be subtly recalibrated for my current bodyweight?`;
+## 4. Coaching Questions for Next Update
+1. Which primary lifts and Left-leg catch-up movements are progressing best, and where should I adjust loads, volume, or exercise variations next?
+2. Based on my current bodyweight (${state.currentWeight} kg) and strength trends, should my calories (${t.tarKcal} kcal) or macros (${t.tarP}g P / ${t.tarC}g C / ${t.tarF}g F) stay steady or be fine-tuned?`;
     }
 
     function updateAIPromptPreview() {
-      const preview = document.getElementById('ai-prompt-preview');
-      preview.value = buildAIPromptText();
-    }
-
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
+      document.getElementById('ai-prompt-preview').value = buildAIPromptText();
     }
 
     document.getElementById('btn-copy-ai-prompt').addEventListener('click', () => {
@@ -3154,22 +3998,13 @@ ${workoutLines}
       const text = document.getElementById('ai-prompt-preview').value;
       const labelEl = document.getElementById('copy-btn-label');
 
-      const onCopied = () => {
+      copyToClipboardReliable(text, () => {
         labelEl.textContent = '✅ Copied! Ready to Paste into AI';
-        showToast('🔥 Full Diet + PR Data Copied to Clipboard!');
+        showToast('🔥 Full Diet, Water & PR Data Copied!');
         setTimeout(() => {
           labelEl.textContent = 'Copy All Data for Future AI Prompt';
         }, 2800);
-      };
-
-      if (!copyTextFallback(text) && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(onCopied).catch(() => {
-          document.getElementById('ai-prompt-preview').select();
-          showToast('📋 Text selected — press Copy');
-        });
-      } else {
-        onCopied();
-      }
+      });
     });
 
     // JSON Backup Export
@@ -3178,7 +4013,7 @@ ${workoutLines}
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ahmed-spider-recomp-backup-${todayISO()}.json`;
+      a.download = `ramadans-workout-backup-${todayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3188,9 +4023,7 @@ ${workoutLines}
 
     // JSON Backup Import
     const fileInput = document.getElementById('json-file-input');
-    document.getElementById('btn-import-json-trigger').addEventListener('click', () => {
-      fileInput.click();
-    });
+    document.getElementById('btn-import-json-trigger').addEventListener('click', () => fileInput.click());
 
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -3199,36 +4032,42 @@ ${workoutLines}
       reader.onload = (ev) => {
         try {
           const imported = JSON.parse(ev.target.result);
-          if (typeof imported !== 'object' || imported === null) throw new Error('Invalid JSON');
-          state = Object.assign(getDefaultState(), imported);
+          if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
+          const defaults = getDefaultState();
+          state = {
+            ...defaults,
+            ...imported,
+            habits: { ...defaults.habits, ...(imported.habits || {}) },
+            waterReminder: { ...defaults.waterReminder, ...(imported.waterReminder || {}) }
+          };
           saveState();
           initApp();
-          showToast('✅ Backup Restored Successfully!');
+          showToast('✅ JSON Backup Restored!');
         } catch (err) {
-          showToast('⚠️ Could not read JSON backup file');
+          showToast('⚠️ Could not parse JSON backup file');
         }
         fileInput.value = '';
       };
       reader.readAsText(file);
     });
 
-    // Standalone HTML App Downloader (Save to iPhone Files / MacBook Desktop)
+    // Download Standalone index.html (Ready for GitHub Pages root upload)
     document.getElementById('btn-download-html').addEventListener('click', () => {
       const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'spider-recomp-hub.html';
+      a.download = 'index.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('⬇️ Standalone App Saved (spider-recomp-hub.html)');
+      showToast('⬇️ Downloaded index.html (Ready for GitHub Pages!)');
     });
 
     /* ==========================================================================
-       BOOT APPLICATION
+       10. INITIALIZE APP
        ========================================================================== */
     function initApp() {
       applyTheme();
