@@ -892,29 +892,54 @@
       color: var(--muted);
     }
 
-    .meal-items {
-      list-style: none;
-      margin: 7px 0 8px 36px;
+    /* Clean Itemized Meal Ingredient Rows */
+    .meal-table {
+      margin: 9px 0 8px 0;
+      border-top: 1.5px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      font-size: 0.85rem;
     }
 
-    .meal-items li {
-      position: relative;
-      padding-left: 12px;
+    .meal-ing-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 4px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
     }
 
-    .meal-items li::before {
-      content: "▪";
-      position: absolute;
-      left: 0;
-      color: var(--red);
+    .meal-ing-row:last-child {
+      border-bottom: none;
     }
 
-    .meal-foot {
-      margin-left: 36px;
+    .meal-ing-name {
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .meal-ing-portion {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meal-ing-portion strong {
+      color: var(--text);
+    }
+
+    .meal-swap-strip {
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -922,6 +947,127 @@
       gap: 6px;
       font-size: 0.76rem;
       color: var(--muted);
+    }
+
+    /* Dedicated Start-of-Day Warm-Up & Finisher Cards + Google "G" Icon Chip */
+    .warmup-card {
+      background: var(--panel);
+      border: 2px solid var(--border-heavy);
+      border-left: 5px solid var(--cyan-text);
+      border-radius: var(--radius-panel);
+      box-shadow: 3px 3px 0px var(--ink-shadow);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .warmup-card.done {
+      border-color: var(--green);
+      border-left: 5px solid var(--green);
+    }
+
+    .warmup-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .warmup-check-btn {
+      min-height: 44px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-heavy);
+      background: var(--panel-alt);
+      box-shadow: 2px 2px 0px var(--ink-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .warmup-card.done .warmup-check-btn {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+    }
+
+    .warmup-card.done .warmup-check-btn .comic-check {
+      background: var(--green);
+      border-color: #111827;
+      color: #0B0D13;
+    }
+
+    .warmup-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .warmup-steps-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .warmup-step-box {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--panel-alt);
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .google-g-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border-heavy);
+      background: var(--panel-alt);
+      box-shadow: -1.5px -1px 0px var(--cyan), 2px 2px 0px var(--ink-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .google-g-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 0.5px 0.5px 0px var(--ink-shadow);
+    }
+
+    .lift-title-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .finisher-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius-panel);
+      box-shadow: 3px 3px 0px var(--ink-shadow);
+      padding: 13px 14px;
+      margin-top: 14px;
+    }
+
+    .finisher-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
     }
 
     .water-quick-grid {
@@ -1817,9 +1963,6 @@
         <button class="comic-btn blue" id="enable-taptic-notif-btn" type="button" style="width:100%;">
           <span id="taptic-perm-btn-txt">📳 Enable iPhone Taptic Alerts</span>
         </button>
-        <button class="comic-btn red" id="modal-test-alert-btn" type="button" style="width:100%;">
-          Test Active Alert Now
-        </button>
       </div>
       <p class="sub-caption" id="taptic-status-hint" style="margin-top:9px; font-size:0.75rem;"></p>
     </div>
@@ -1853,8 +1996,8 @@
           </select>
         </div>
         <div class="form-cell">
-          <label for="fb-doc-key">Sync Document Key</label>
-          <input type="text" id="fb-doc-key" value="ramadan-workout-main" autocomplete="off" />
+          <label for="fb-doc-key">Sync Document ID</label>
+          <input type="text" id="fb-doc-key" value="ramadan_main" autocomplete="off" />
         </div>
       </div>
 
@@ -1978,12 +2121,12 @@
           <button class="d-nav-btn" data-tab="food"><span>🥩</span><span>Food</span></button>
           <button class="d-nav-btn active" data-tab="gym"><span>🕷️</span><span>Gym</span></button>
           <button class="d-nav-btn" data-tab="progress"><span>🕸️</span><span>Progress</span></button>
-          <button class="d-nav-btn" data-tab="export"><span>🔥</span><span>Export</span></button>
+          <button class="d-nav-btn" data-tab="export"><span>⚡</span><span>Export</span></button>
         </nav>
 
         <button class="sync-badge-btn" id="cloud-status-btn" type="button" aria-label="Open Cloud Sync settings">
           <span id="cloud-status-dot">⚪</span>
-          <span id="cloud-status-text">Local Offline</span>
+          <span id="cloud-status-text">Offline</span>
         </button>
 
         <button class="comic-btn" id="theme-toggle-btn" type="button" aria-label="Switch Light or Dark Mode" style="padding:8px 11px;">
@@ -2007,7 +2150,7 @@
       </div>
 
       <button class="back-today-btn" id="back-today-btn" type="button">
-        <span>↩ Back to Today</span>
+        <span>↩ Today</span>
       </button>
     </div>
 
@@ -2123,15 +2266,15 @@
 
               <div class="habit-row" data-habit="steps">
                 <span class="comic-check">✓</span>
-                <span class="habit-text">8,000+ steps</span>
+                <span class="habit-text">8,000+ Daily Steps</span>
               </div>
               <div class="habit-row" data-habit="tea">
                 <span class="comic-check">✓</span>
-                <span class="habit-text">Green tea (2x)</span>
+                <span class="habit-text">Green Tea / Herbs (2× daily)</span>
               </div>
               <div class="habit-row" data-habit="oil">
                 <span class="comic-check">✓</span>
-                <span class="habit-text">Zero oil on carbs / minimal oil on meat</span>
+                <span class="habit-text">Zero oil on carbs / minimal oil on proteins</span>
               </div>
             </div>
           </div>
@@ -2141,12 +2284,12 @@
               <h2 class="section-title">Notes for <span id="notes-date-label" class="num">Today</span></h2>
               <span class="sub-caption">Auto-saved</span>
             </div>
-            <textarea class="notes-box" id="food-notes-area" placeholder="Hunger, sleep, meal swaps, or gym energy on this date..."></textarea>
+            <textarea class="notes-box" id="food-notes-area" placeholder="Hunger, energy, or food swaps on this date..."></textarea>
           </div>
 
           <div class="tucked-clear-wrap">
             <button class="tucked-clear-link" id="open-clear-day-btn" type="button">
-              Clear This Day's Checks
+              Clear day's checks
             </button>
           </div>
         </div>
@@ -2154,7 +2297,7 @@
     </section>
 
     <!-- ========================================================================
-         TAB 2 — 🕷️ GYM (5-DAY HEAVY SPLIT + STEPPERS + DATED SET HISTORY)
+         TAB 2 — 🕷️ GYM (START-OF-DAY WARM-UP + MAIN SETS + GOOGLE "G" SEARCH)
          ======================================================================== -->
     <main id="tab-gym" class="tab-section active">
       <div class="day-strip" id="day-selector-strip" role="tablist"></div>
@@ -2164,16 +2307,23 @@
           <div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span class="emoji-chip">🕷️</span>
-              <h2 style="font-size:1.08rem; font-weight:900;" id="active-day-title">Day 1: Push</h2>
+              <h2 style="font-size:1.08rem; font-weight:900;" id="active-day-title">Push Day</h2>
               <span class="comic-tag heavy"><span id="active-day-focus">Chest / Shoulders / Triceps</span></span>
             </div>
             <p class="sub-caption" style="margin-top:5px;" id="active-day-finisher"></p>
           </div>
-          <span class="comic-tag cyan"><span id="active-day-count" class="num">8 exercises</span></span>
+          <span class="comic-tag cyan"><span id="active-day-count" class="num">7 exercises</span></span>
         </div>
       </div>
 
+      <!-- Single Start-of-Day Warm-Up Card (Synced per Date & Firebase) -->
+      <div id="day-warmup-slot"></div>
+
+      <!-- Main Working Set Exercise Cards -->
       <div class="workout-cards-grid" id="workout-cards-grid"></div>
+
+      <!-- Daily Finisher Card -->
+      <div id="day-finisher-slot"></div>
 
       <div class="comic-panel" style="margin-top:14px;">
         <div class="section-head">
@@ -2198,7 +2348,7 @@
           <div style="display:flex; gap:10px; font-size:0.74rem; font-weight:700; color:var(--muted);">
             <span><span style="color:var(--green);">●</span> Meals</span>
             <span><span style="color:var(--cyan-text);">●</span> Water</span>
-            <span><span style="color:var(--red);">●</span> Lifts</span>
+            <span><span style="color:var(--red);">●</span> Warm-up / Lift</span>
           </div>
         </div>
         <div class="adherence-strip" id="adherence-strip"></div>
@@ -2322,31 +2472,31 @@
     </section>
 
     <!-- ========================================================================
-         TAB 4 — 🔥 EXPORT, BACKUP & GITHUB PAGES COMPANION WORKER
+         TAB 4 — ⚡ EXPORT, BACKUP & GITHUB PAGES COMPANION WORKER
          ======================================================================== -->
     <section id="tab-export" class="tab-section">
       <div class="comic-panel">
         <div class="section-head">
           <h2 class="section-title">
-            <span class="emoji-chip">🔥</span>
-            <span>Coaching Update Prompt &amp; Backups</span>
+            <span class="emoji-chip">⚡</span>
+            <span>Summary Export &amp; Backups</span>
           </h2>
-          <span class="comic-tag cyan"><span>1-Tap Copy</span></span>
+          <span class="comic-tag cyan"><span>⚡ 1-Tap Copy</span></span>
         </div>
         <p class="sub-caption" style="margin-bottom:12px;">
-          Compiles your 104.4 kg → current weight trend, 7-day dated meal &amp; water adherence, working weights, PRs, dated lift progression, and notes.
+          Compiles your 104.4 kg → current weight trend, 7-day dated meal &amp; water adherence, warm-up &amp; lift logs, working weights, PRs, and notes.
         </p>
 
         <button class="comic-btn red" id="copy-coach-btn" type="button" style="width:100%;">
-          <span>🔥 Copy Coaching Update Prompt</span>
+          <span>⚡ Copy Summary for AI Coach</span>
         </button>
 
         <textarea class="prompt-preview" id="coach-export-preview" readonly aria-label="Coaching update summary"></textarea>
 
         <div class="backup-btn-grid">
-          <button class="comic-btn" id="download-json-btn" type="button">Export JSON Backup (.json)</button>
+          <button class="comic-btn" id="download-json-btn" type="button">⚡ Export JSON Backup (.json)</button>
           <button class="comic-btn" id="open-import-modal-btn" type="button">Import JSON Backup</button>
-          <button class="comic-btn blue" id="download-html-btn" type="button">Download index.html</button>
+          <button class="comic-btn blue" id="download-html-btn" type="button">⚡ Download Standalone index.html</button>
           <button class="comic-btn" id="download-sw-btn" type="button">Download sw.js (iPhone Taptic + Offline)</button>
         </div>
       </div>
@@ -2354,7 +2504,7 @@
   </div>
 
   <!-- ==========================================================================
-       STICKY SPIDER-VERSE REST TIMER (SOUND+VIBRATE VS SILENT MODE VIBRATE)
+       STICKY SPIDER-VERSE REST TIMER (NO TEST BUTTONS — CLEAN MODE TOGGLE)
        ========================================================================== -->
   <aside class="timer-dock" id="timer-dock" aria-label="Rest Timer">
     <div class="times-up-banner" id="times-up-banner">
@@ -2368,11 +2518,10 @@
         <span class="timer-status-text" id="timer-label">Tap Log &amp; Rest on any lift</span>
       </div>
       <div class="timer-sound-cluster">
-        <button class="t-chip-btn" id="timer-mode-btn" type="button" aria-label="Switch Sound or Silent Mode Vibrate">
+        <button class="t-chip-btn" id="timer-mode-btn" type="button" aria-label="Switch Sound or Silent Vibrate">
           <span id="timer-mode-text">🔔 Sound + Vibrate</span>
         </button>
-        <button class="t-chip-btn" id="timer-gear-btn" type="button" aria-label="Silent Mode and Taptic settings" style="min-width:38px; padding:0 8px;">⚙️</button>
-        <button class="t-chip-btn" id="timer-test-btn" type="button">Test</button>
+        <button class="t-chip-btn" id="timer-gear-btn" type="button" aria-label="Silent Vibrate and Taptic settings" style="min-width:40px; padding:0 9px;">⚙️</button>
       </div>
     </div>
 
@@ -2402,7 +2551,7 @@
       <span>Progress</span>
     </button>
     <button class="m-nav-btn" data-tab="export" type="button">
-      <span class="m-emoji">🔥</span>
+      <span class="m-emoji">⚡</span>
       <span>Export</span>
     </button>
   </nav>
@@ -2415,7 +2564,7 @@
       'use strict';
 
       /* ------------------------------------------------------------------------
-         1. CONSTANTS, DEFAULT FIREBASE CONFIG, MEAL PLAN & 5-DAY HEAVY SPLIT
+         1. CONSTANTS, DEFAULT FIREBASE CONFIG, ITEMIZED MEALS & 5-DAY SPLIT
          ------------------------------------------------------------------------ */
       var BASELINE_WEIGHT = 104.4;
       var WATER_GOAL_ML = 4000;
@@ -2429,164 +2578,237 @@
         appId: "1:440174993813:web:a8488b484810f50da4d69c"
       };
 
+      /* Authentic 4-color Google "G" SVG icon — zero text inside button */
+      var GOOGLE_G_SVG =
+        '<svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+          '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+          '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+          '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
+          '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
+        '</svg>';
+
+      function buildGoogleIconLink(searchQuery) {
+        var safeLabel = String(searchQuery).replace(/"/g, '&quot;');
+        var url = 'https://www.google.com/search?q=' + encodeURIComponent(searchQuery);
+        return (
+          '<a class="google-g-btn" href="' + url + '" target="_blank" rel="noopener noreferrer" data-google-search="1" aria-label="Search ' + safeLabel + ' on Google" title="Search ' + safeLabel + ' on Google">' +
+            GOOGLE_G_SVG +
+          '</a>'
+        );
+      }
+
+      /* Itemized Week 1-2 PDF Meal Plan (2,336 kcal | 167g P | 261g C | 52g F) */
       var MEAL_PLAN = [
         {
           id: 'm1',
-          name: '1. Breakfast',
-          kcal: 520, p: 25, c: 32, f: 32,
-          items: [
-            '3 medium whole eggs (132g)',
-            '2 slices Rich Bake brown toast',
-            '1 slice turkey bacon (14g)',
-            '1 tbsp olive oil (13.5g)'
+          name: 'Meal 1 — Breakfast',
+          kcal: 520, p: 25, c: 31, f: 32,
+          rows: [
+            { food: 'Whole Eggs', portion: '3 medium (132 g) • 189 kcal' },
+            { food: 'Rich Bake Brown Toast Bread', portion: '2 slices • 160 kcal' },
+            { food: 'Turkey Bacon', portion: '1 slice (14 g) • 52 kcal' },
+            { food: 'Olive Oil', portion: '1 tbsp (13.5 g) • 119 kcal' }
           ],
-          swap: 'Swap: 1 Balady bread loaf'
+          swap: 'Swap: 1 Balady bread loaf instead of 2 brown toast slices.'
         },
         {
           id: 'm2',
-          name: '2. Meal 2',
-          kcal: 425, p: 52, c: 38, f: 6,
-          items: [
-            '1 Balady bread loaf',
-            '150g cooked chicken breast',
-            '20g mustard'
+          name: 'Meal 2 — 1st Meal',
+          kcal: 425, p: 51, c: 38, f: 6,
+          rows: [
+            { food: 'Chicken Breast, Skinless (Cooked)', portion: '150 g • 227 kcal' },
+            { food: 'Balady Bread', portion: '1 loaf • 182 kcal' },
+            { food: 'Mustard Sauce', portion: '20 g • 16 kcal' }
           ],
-          swap: 'Swap: 2 slices brown toast'
+          swap: 'Swap: 2 slices brown toast bread instead of 1 Balady loaf.'
         },
         {
           id: 'm3',
-          name: '3. Pre-Workout',
-          kcal: 313, p: 11, c: 65, f: 1,
-          items: [
-            '40g Kellogg\'s Corn Flakes',
-            '200ml Lamar skimmed milk',
-            '1 medium banana (118g)'
+          name: 'Meal 3 — Pre-Workout',
+          kcal: 313, p: 11, c: 64, f: 1,
+          rows: [
+            { food: 'Kellogg\'s Corn Flakes', portion: '40 g • 143 kcal' },
+            { food: 'Lamar Skimmed Milk', portion: '200 ml • 66 kcal' },
+            { food: 'Fresh Banana', portion: '1 medium (118 g) • 104 kcal' }
           ],
-          swap: 'Swap: 37g oats'
+          swap: 'Swap: 37 g oat flakes (or equal-calorie carb snack) instead of 40 g Corn Flakes.'
         },
         {
           id: 'm4',
-          name: '4. Post-Workout',
-          kcal: 588, p: 68, c: 66, f: 5,
-          items: [
-            '200g grilled chicken breast',
-            '200g cooked Basmati rice',
-            '200g mixed veggies'
+          name: 'Meal 4 — Post-Workout',
+          kcal: 588, p: 67, c: 56, f: 7,
+          rows: [
+            { food: 'Grilled Chicken Breast, Skinless', portion: '200 g • 302 kcal' },
+            { food: 'Basmati Rice (Cooked)', portion: '200 g • 230 kcal' },
+            { food: 'Mixed Veggies (Salad or Grilled)', portion: '200 g • 56 kcal' }
           ],
-          swap: 'Swap: 145g cooked pasta or 300g raw potatoes'
+          swap: 'Swap: 145 g cooked pasta OR 300 g raw-weight potatoes instead of 200 g rice.'
         },
         {
           id: 'm5',
-          name: '5. Optional Snack',
+          name: 'Meal 5 — Mid-Day Snack (Optional)',
           optionalSnack: true,
-          kcal: 200, p: 3, c: 38, f: 4,
-          items: [
-            'Pick one <= 200 kcal: 30g air-popped popcorn, 300g mango, 600g watermelon, 1 Corona Stevia chocolate bar, or 1 scoop ice cream'
+          kcal: 200, p: 3, c: 36, f: 2,
+          rows: [
+            { food: 'Air-Popped Popcorn', portion: '30 g (pick one)' },
+            { food: 'Fresh Mango or Watermelon', portion: '300 g mango / 600 g watermelon' },
+            { food: 'Corona Stevia Chocolate Bar', portion: '1 bar' },
+            { food: 'Squeeze or Nestlé Ice Cream', portion: '1 piece / 1 scoop' }
           ],
-          swap: 'Skipped automatically when Rest Day Trim is on'
+          swap: 'Note: Optional — choose any single item up to 200 kcal.'
         },
         {
           id: 'm6',
-          name: '6. Dinner',
-          kcal: 291, p: 8, c: 42, f: 8,
-          boostKcal: 350, boostP: 31, boostC: 39, boostF: 6,
-          items: [
-            '2 Juhayna Light yogurts',
-            '1 large apple (223g)',
-            '1/2 tsp cinnamon',
-            '1 tbsp chia seeds (10g)'
+          name: 'Meal 6 — Dinner',
+          kcal: 291, p: 10, c: 36, f: 4,
+          boostKcal: 350, boostP: 33, boostC: 33, boostF: 4,
+          rows: [
+            { food: 'Juhayna Light Yogurt', portion: '2 cups • 107 kcal' },
+            { food: 'Fresh Apple', portion: '1 large (223 g) • 116 kcal' },
+            { food: 'Chia Seeds', portion: '1 tbsp (10 g) • 49 kcal' },
+            { food: 'Ground Cinnamon', portion: '1 tbsp (7.8 g) • 19 kcal' }
           ],
-          boostItems: [
-            '250g Greek yogurt or areesh cottage cheese (+23g overnight protein)',
-            '1 large apple (223g)',
-            '1/2 tsp cinnamon',
-            '1 tbsp chia seeds (10g)'
+          boostRows: [
+            { food: 'Greek Yogurt or Areesh Cheese', portion: '250 g (+23g P) • 166 kcal' },
+            { food: 'Fresh Apple', portion: '1 large (223 g) • 116 kcal' },
+            { food: 'Chia Seeds', portion: '1 tbsp (10 g) • 49 kcal' },
+            { food: 'Ground Cinnamon', portion: '1 tbsp (7.8 g) • 19 kcal' }
           ],
-          swap: 'Evening recovery meal'
+          swap: 'Note: Stir chia and cinnamon into yogurt; zero oil on carbs, minimal oil on proteins.'
         }
       ];
 
+      /* 5-Day Heavy Split — Single Start-of-Day Warm-Up + Pure Main Sets */
       var WORKOUT_DAYS = [
         {
           id: 'push',
-          label: 'Day 1: Push',
+          label: 'Push Day',
           shortLabel: 'Push',
           focus: 'Chest / Shoulders / Triceps',
-          finisher: 'Ramp up cleanly on Incline Press; rest 2.5–3 min on heavy presses.',
+          summaryNote: 'Start with the warm-up below, then rest 2.5–3 min on heavy presses.',
+          warmup: {
+            mobility: 'Band pull-aparts + arm circles (2 min)',
+            rampLift: 'Smith Incline Bench Press',
+            rampDetail: '1–2 progressive warm-up sets (50% & 75% working weight)'
+          },
+          finisherItems: [
+            'Plank (1 set)',
+            'Cable Crunches (2 sets)',
+            'Leg Raises (2 sets)',
+            'Stairmaster SPM 8 (15 min)'
+          ],
           exercises: [
-            { id: 'push_smith_inc', aliases: ['smith_incline', 'push_1'], name: 'Smith / Barbell Incline Press', heavy: true, warmup: '3 ramp sets', work: '3 x 5-8', rest: 180, note: '2s controlled lower, drive hard off upper chest. Add 2.5 kg once all 3 sets hit 8.' },
-            { id: 'push_flat_mach', aliases: ['flat_machine_press', 'push_2'], name: 'Flat Machine Chest Press', heavy: true, warmup: '1 feeler set', work: '2 x 6-8', rest: 150, note: 'Keep shoulder blades pinned to pad; stop 1 clean rep before form breaks.' },
-            { id: 'push_sh_press', aliases: ['shoulder_press_machine', 'push_3', 'push_4'], name: 'Shoulder Press Machine', heavy: true, warmup: '1 feeler set', work: '2 x 6-8', rest: 150, note: 'Lower handles to chin level with ribs stacked.' },
-            { id: 'push_lat_raise', aliases: ['lateral_raises'], name: 'Cable / DB Lateral Raise', heavy: false, warmup: 'None', work: '3 x 8-12', rest: 90, note: 'Sweep elbows out wide, brief pause at shoulder height.' },
-            { id: 'push_pec_deck', aliases: ['fly_machine', 'pec_deck', 'push_7'], name: 'Pec Deck Fly', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 120, note: 'Deep chest stretch behind torso, 1s squeeze in front.' },
-            { id: 'push_tri_ext', aliases: ['triceps_extension', 'push_5'], name: 'Triceps Pressdown', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: 'Elbows locked at ribs, full lockout.' },
-            { id: 'push_oh_tri', aliases: ['overhead_triceps', 'push_6'], name: 'Overhead Cable Triceps Ext', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: 'Full long-head stretch behind head.' },
-            { id: 'push_abs', aliases: ['cable_crunch_leg_raise'], name: 'Cable Crunch + Leg Raise', heavy: false, warmup: 'None', work: '2 x 10-12', rest: 60, note: 'Curl ribs toward pelvis; control the negative.' }
+            { id: 'push_smith_inc', aliases: ['smith_incline', 'push_1'], name: 'Smith Incline Bench Press', heavy: true, work: '3 sets × 6–8 reps', rest: 180, note: '2s controlled lower to upper chest, drive hard. Add 2.5 kg once all 3 sets hit 8.' },
+            { id: 'push_flat_mach', aliases: ['flat_machine_press', 'push_2'], name: 'Flat Machine Chest Press', heavy: true, work: '2 sets × 6–8 reps', rest: 150, note: 'Keep shoulder blades pinned to pad; stop 1 clean rep short of failure.' },
+            { id: 'push_sh_press', aliases: ['shoulder_press_machine', 'push_3', 'push_4'], name: 'Shoulder Press Machine', heavy: false, work: '2 sets × 8–10 reps', rest: 150, note: 'Lower handles to chin height with ribs stacked.' },
+            { id: 'push_lat_raise', aliases: ['lateral_raises'], name: 'Lateral Raises', heavy: false, work: '3 sets × 8–10 reps', rest: 90, note: 'Lead with elbows out wide, brief control at shoulder height.' },
+            { id: 'push_pec_deck', aliases: ['fly_machine', 'pec_deck', 'push_7'], name: 'Fly Machine', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Full pec stretch behind torso, 1s squeeze in front.' },
+            { id: 'push_tri_ext', aliases: ['triceps_extension', 'push_5'], name: 'Triceps Extension', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Elbows locked at ribs, full lockout.' },
+            { id: 'push_oh_tri', aliases: ['overhead_triceps', 'push_6'], name: 'Overhead Triceps Extension', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Deep long-head stretch behind head.' }
           ]
         },
         {
           id: 'pull',
-          label: 'Day 2: Pull',
+          label: 'Pull Day',
           shortLabel: 'Pull',
-          focus: 'Back / Rear Delts / Biceps',
-          finisher: 'Full scapular stretch on rows; no zero-rest curl/shrug supersets.',
+          focus: 'Back / Biceps / Rear Delts',
+          summaryNote: 'Full scapular stretch on rows; take full rest between curls and shrugs.',
+          warmup: {
+            mobility: 'Band pull-aparts + scap retractions (2 min)',
+            rampLift: 'Pulldowns',
+            rampDetail: '1–2 progressive warm-up sets (50% & 75% working weight)'
+          },
+          finisherItems: [
+            'Plank (1 set)',
+            'Cable Crunches (2 sets)',
+            'Leg Raises (2 sets)',
+            'Stairmaster SPM 8 (15 min)'
+          ],
           exercises: [
-            { id: 'pull_lat_pd', aliases: ['pulldowns', 'lat_pulldown', 'pull_1'], name: 'Lat Pulldown', heavy: true, warmup: '2 ramp sets', work: '3 x 6-8', rest: 150, note: 'Chest tall, drive elbows down toward hips.' },
-            { id: 'pull_tbar', aliases: ['tbar_row', 'upper_back_tbar', 'pull_2'], name: 'Chest-Supported T-Bar Row', heavy: true, warmup: '2 ramp sets', work: '3 x 6-8', rest: 180, note: 'Let shoulder blades protract at bottom, drive elbows wide.' },
-            { id: 'pull_lat_row', aliases: ['lat_row_machine', 'pull_3'], name: 'Machine Lat Row', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 120, note: 'Elbows tucked tight to ribs, pause at hip.' },
-            { id: 'pull_pullover', aliases: ['pullover', 'cable_pullover', 'pull_5'], name: 'Cable Pullover', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: 'Fixed slight elbow bend, full lat stretch overhead.' },
-            { id: 'pull_rear_delt', aliases: ['rear_delt_cable', 'pull_6'], name: 'Rear Delt Cable Fly', heavy: false, warmup: 'None', work: '3 x 10-12', rest: 90, note: 'Keep traps relaxed, sweep arms wide.' },
-            { id: 'pull_preacher', aliases: ['preacher_curls', 'pull_4'], name: 'Preacher Curl', heavy: false, warmup: 'None', work: '2 x 6-10', rest: 90, note: 'Full elbow extension at bottom, strict curl.' },
-            { id: 'pull_shrugs', aliases: ['shrugs', 'db_shrugs'], name: 'DB Shrugs', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: '1s pause at top, straight up and down.' },
-            { id: 'pull_hammer', aliases: ['hammer_curls'], name: 'Rope Hammer Curl', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: 'Neutral grip, zero torso swing.' }
+            { id: 'pull_lat_pd', aliases: ['pulldowns', 'lat_pulldown', 'pull_1'], name: 'Pulldowns', heavy: true, work: '3 sets × 6–8 reps', rest: 150, note: 'Chest tall, drive elbows down toward hips.' },
+            { id: 'pull_tbar', aliases: ['tbar_row', 'upper_back_tbar', 'pull_2'], name: 'Upper Back T-Bar / Machine Row', heavy: true, work: '2 sets × 6–8 reps', rest: 180, note: 'Let shoulder blades stretch forward at bottom, drive elbows wide.' },
+            { id: 'pull_lat_row', aliases: ['lat_row_machine', 'pull_3'], name: 'Lat Row Machine', heavy: false, work: '2 sets × 8–10 reps', rest: 120, note: 'Keep elbows tucked tight to ribs, pause at hip.' },
+            { id: 'pull_pullover', aliases: ['pullover', 'cable_pullover', 'pull_5'], name: 'Cable Pullover', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Slight fixed elbow bend, full lat stretch overhead.' },
+            { id: 'pull_preacher', aliases: ['preacher_curls', 'pull_4'], name: 'Preacher Curls', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Full elbow extension at bottom, strict curl.' },
+            { id: 'pull_shrugs', aliases: ['shrugs', 'db_shrugs'], name: 'Heavy Shrugs', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: '1s pause at top, straight up and down.' },
+            { id: 'pull_hammer', aliases: ['hammer_curls'], name: 'Hammer Curls', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Neutral grip, zero torso swing.' },
+            { id: 'pull_rear_delt', aliases: ['rear_delt_cable', 'pull_6'], name: 'Rear Delt Cable Fly', heavy: false, work: '2 sets × 10–12 reps', rest: 75, note: 'Keep traps relaxed, sweep arms out wide.' }
           ]
         },
         {
           id: 'legs_a',
-          label: 'Day 3: Legs A',
-          shortLabel: 'Legs A',
-          focus: 'Quad & Left-Leg Symmetry',
-          finisher: 'Left leg (8.81 kg) leads split squats; skip Stairmaster after heavy legs.',
+          label: 'Legs Day',
+          shortLabel: 'Legs',
+          focus: 'Quads / Hamstrings / Glutes / Calves',
+          summaryNote: 'Left leg (8.81 kg) leads split squats first to match your right leg (9.01 kg).',
+          warmup: {
+            mobility: 'Bodyweight squats + leg swings (2 min)',
+            rampLift: 'Hack Squat / Free Weight Squat',
+            rampDetail: '1–2 progressive warm-up sets (50% & 75% working weight)'
+          },
+          finisherItems: [
+            '15 min flat walk or Stairmaster SPM 8'
+          ],
           exercises: [
-            { id: 'legsa_hack', aliases: ['hack_squat', 'legs_1'], name: 'Hack Squat / Free Squat', heavy: true, warmup: '3 ramp sets', work: '3 x 5-8', rest: 180, note: 'Full depth with heels planted. Primary quad builder.' },
-            { id: 'legsa_rdl', aliases: ['rdl_a', 'legs_2'], name: 'Romanian Deadlift', heavy: true, warmup: '2 ramp sets', work: '2 x 6-8', rest: 180, note: 'Hips straight back, lats tight, bar shaving thighs.' },
-            { id: 'legsa_bss', aliases: ['bulgarian_split_squat', 'legsa_sl_press'], name: 'Bulgarian Split Squat — Left Leg First', heavy: false, warmup: '1 feeler/leg', work: '3 x 8-10/leg', rest: 120, note: 'Start on LEFT leg; match exact same reps on right for 8.81 vs 9.01 kg balance.' },
-            { id: 'legsa_curl', aliases: ['leg_curls', 'legs_4'], name: 'Lying / Seated Leg Curl', heavy: false, warmup: '1 feeler set', work: '3 x 8-10', rest: 120, note: 'Keep hips pressed into pad through the whole curl.' },
-            { id: 'legsa_ext', aliases: ['leg_extension', 'legs_3'], name: 'Leg Extension', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: '1s quad squeeze at top, 2s lower.' },
-            { id: 'legsa_hip', aliases: ['hip_adduction', 'legs_5'], name: 'Hip Adduction + Abduction', heavy: false, warmup: 'None', work: '2 x 10-12', rest: 90, note: 'Controlled stretch on adduction, clean pause on abduction.' },
-            { id: 'legsa_calf', aliases: ['calf_raises', 'legs_6'], name: 'Standing Calf Raise', heavy: false, warmup: 'None', work: '3 x 8-12', rest: 90, note: '2s pause in bottom stretch every rep.' }
+            { id: 'legsa_hack', aliases: ['hack_squat', 'legs_1'], name: 'Hack Squat / Free Weight Squat', heavy: true, work: '3 sets × 6–8 reps', rest: 180, note: 'Full depth with heels planted.' },
+            { id: 'legsa_rdl', aliases: ['rdl_a', 'legs_2'], name: 'Romanian Deadlift', heavy: true, work: '2 sets × 6–8 reps', rest: 180, note: 'Push hips straight back, lats tight, bar close to thighs.' },
+            { id: 'legsa_bss', aliases: ['bulgarian_split_squat', 'legsa_sl_press'], name: 'Bulgarian Split Squat — Left Leg First', heavy: false, work: '2 sets × 8–10 reps/leg', rest: 120, note: 'Start on LEFT leg; match exact same reps on right leg.' },
+            { id: 'legsa_ext', aliases: ['leg_extension', 'legs_3'], name: 'Leg Extension', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: '1s squeeze at top, 2s controlled lower.' },
+            { id: 'legsa_curl', aliases: ['leg_curls', 'legs_4'], name: 'Leg Curls', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Keep hips pressed into pad throughout the curl.' },
+            { id: 'legsa_abd', aliases: ['hip_abduction'], name: 'Hip Abduction', heavy: false, work: '2 sets × 10–12 reps', rest: 75, note: '1s pause in outer contraction.' },
+            { id: 'legsa_hip', aliases: ['hip_adduction', 'legs_5'], name: 'Hip Adduction', heavy: false, work: '2 sets × 10–12 reps', rest: 75, note: 'Controlled inner stretch, smooth squeeze.' },
+            { id: 'legsa_calf', aliases: ['calf_raises', 'legs_6'], name: 'Calf Raises', heavy: false, work: '3 sets × 8–12 reps', rest: 75, note: '2s pause in bottom stretch every rep.' }
           ]
         },
         {
           id: 'upper',
-          label: 'Day 4: Upper',
+          label: 'Upper Day',
           shortLabel: 'Upper',
-          focus: 'Heavy Press & Supported Row',
-          finisher: 'Chest-supported rows keep your lower back fresh for Lower B tomorrow.',
+          focus: 'Chest / Back / Shoulders / Arms',
+          summaryNote: 'Chest-supported rows save your lower back for Lower Day.',
+          warmup: {
+            mobility: 'Band pull-aparts + arm circles (2 min)',
+            rampLift: 'Incline Barbell Bench Press',
+            rampDetail: '1–2 progressive warm-up sets (50% & 75% working weight)'
+          },
+          finisherItems: [
+            'Plank (1 set)',
+            'Cable Crunches (2 sets)',
+            'Leg Raises (2 sets)',
+            'Stairmaster SPM 8 (15 min)'
+          ],
           exercises: [
-            { id: 'up_inc_bb', aliases: ['incline_barbell', 'upper_1'], name: 'Incline Barbell Bench', heavy: true, warmup: '3 ramp sets', work: '3 x 5-7', rest: 180, note: 'Touch upper chest under control, press back toward rack.' },
-            { id: 'up_cs_row', aliases: ['chest_supported_row', 'upper_2'], name: 'Chest-Supported Row', heavy: true, warmup: '2 ramp sets', work: '3 x 6-8', rest: 150, note: 'Chest glued to pad, pull elbows past torso.' },
-            { id: 'up_db_press', aliases: ['seated_db_shoulder', 'upper_3'], name: 'Seated DB Shoulder Press', heavy: true, warmup: '1-2 ramp sets', work: '2 x 6-8', rest: 150, note: 'High-incline bench, full stretch to ear level.' },
-            { id: 'up_wide_pd', aliases: ['wide_grip_pulldown', 'upper_4'], name: 'Wide-Grip Pulldown', heavy: false, warmup: '1 feeler set', work: '3 x 6-8', rest: 120, note: '2s controlled return into full lat stretch.' },
-            { id: 'up_cab_lat', aliases: ['cable_lateral_raise', 'upper_5'], name: 'Cable Lateral Raise', heavy: false, warmup: 'None', work: '3 x 10-12', rest: 90, note: 'Pulley set at wrist height for steady tension.' },
-            { id: 'up_rear_delt', aliases: ['upper_rear_delt'], name: 'Rear Delt Fly', heavy: false, warmup: 'None', work: '2 x 10-12', rest: 90, note: 'Pull wide with elbows high.' },
-            { id: 'up_ez_curl', aliases: ['ez_bar_curl', 'up_arms', 'upper_6'], name: 'EZ-Bar Curl', heavy: false, warmup: 'None', work: '2 x 6-10', rest: 90, note: 'Elbows pinned, zero back lean.' },
-            { id: 'up_rope_tri', aliases: ['rope_triceps_pushdown'], name: 'Rope Triceps Pushdown', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: 'Split the rope handles apart at lockout.' }
+            { id: 'up_inc_bb', aliases: ['incline_barbell', 'upper_1'], name: 'Incline Barbell Bench Press', heavy: true, work: '3 sets × 6–8 reps', rest: 180, note: 'Touch upper chest under control, drive cleanly.' },
+            { id: 'up_cs_row', aliases: ['chest_supported_row', 'upper_2'], name: 'Chest-Supported Row', heavy: true, work: '2 sets × 6–8 reps', rest: 150, note: 'Chest glued to pad, pull elbows past torso.' },
+            { id: 'up_db_press', aliases: ['seated_db_shoulder', 'upper_3'], name: 'Seated DB Shoulder Press', heavy: true, work: '2 sets × 6–8 reps', rest: 150, note: 'High-incline bench, full lower to ear height.' },
+            { id: 'up_wide_pd', aliases: ['wide_grip_pulldown', 'upper_4'], name: 'Wide-Grip Pulldown', heavy: false, work: '3 sets × 8–10 reps', rest: 120, note: '2s controlled return into full lat stretch.' },
+            { id: 'up_cab_lat', aliases: ['cable_lateral_raise', 'upper_5'], name: 'Cable Lateral Raise', heavy: false, work: '2 sets × 10–12 reps', rest: 75, note: 'Pulley at wrist height for steady tension.' },
+            { id: 'up_rear_delt', aliases: ['upper_rear_delt'], name: 'Rear Delt Fly', heavy: false, work: '2 sets × 10–12 reps', rest: 75, note: 'Sweep arms wide with elbows high.' },
+            { id: 'up_ez_curl', aliases: ['ez_bar_curl', 'up_arms', 'upper_6'], name: 'EZ-Bar Curl', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Elbows pinned, zero back lean.' },
+            { id: 'up_rope_tri', aliases: ['rope_triceps_pushdown'], name: 'Triceps Rope Pushdown', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Split rope handles apart at lockout.' }
           ]
         },
         {
           id: 'lower_b',
-          label: 'Day 5: Lower B',
-          shortLabel: 'Lower B',
-          focus: 'Posterior Lead & Unilateral',
-          finisher: 'Heavy RDL goes first while your lower back is completely fresh.',
+          label: 'Lower Day',
+          shortLabel: 'Lower',
+          focus: 'Quads / Hamstrings / Glutes / Calves',
+          summaryNote: 'Brace hard on Back Squat and RDL; keep 3 full minutes between heavy sets.',
+          warmup: {
+            mobility: 'Bodyweight squats + leg swings (2 min)',
+            rampLift: 'Back Squat',
+            rampDetail: '1–2 progressive warm-up sets (50% & 75% working weight)'
+          },
+          finisherItems: [
+            '15 min flat walk or Stairmaster SPM 8'
+          ],
           exercises: [
-            { id: 'lowb_rdl', aliases: ['heavy_rdl', 'lower_2'], name: 'Barbell RDL', heavy: true, warmup: '3 ramp sets', work: '3 x 5-8', rest: 180, note: 'Brace hard, push hips back until hamstrings lock, snap hips through.' },
-            { id: 'lowb_squat', aliases: ['back_squat', 'lowb_press', 'lower_1', 'lower_3'], name: 'Back Squat or Leg Press', heavy: true, warmup: '2-3 ramp sets', work: '3 x 6-8', rest: 180, note: 'Deep knee flexion while keeping spine neutral.' },
-            { id: 'lowb_sl_press', aliases: ['single_leg_press', 'lowb_sl_ext', 'lower_5'], name: 'Single-Leg Press — Left Leg First', heavy: false, warmup: '1 feeler/leg', work: '2 x 8-10/leg', rest: 120, note: 'Left leg sets the weight and reps; match exact reps on right.' },
-            { id: 'lowb_curl', aliases: ['seated_leg_curl', 'lower_4'], name: 'Seated Leg Curl', heavy: false, warmup: '1 feeler set', work: '3 x 8-10', rest: 90, note: 'Lean slightly forward at hips for deeper hamstring stretch.' },
-            { id: 'lowb_ext', aliases: ['lower_leg_extension'], name: 'Leg Extension', heavy: false, warmup: 'None', work: '2 x 8-10', rest: 90, note: '1s hard lockout pause.' },
-            { id: 'lowb_calf', aliases: ['standing_calf_raise', 'lower_6'], name: 'Standing Calf Raise', heavy: false, warmup: '1 feeler set', work: '3 x 8-12', rest: 90, note: 'Heavy load, full 2s stretch at bottom.' }
+            { id: 'lowb_squat', aliases: ['back_squat', 'lower_1'], name: 'Back Squat', heavy: true, work: '3 sets × 5–8 reps', rest: 180, note: 'Brace 360°, sit deep with midfoot balance.' },
+            { id: 'lowb_rdl', aliases: ['heavy_rdl', 'lower_2'], name: 'Romanian Deadlift', heavy: true, work: '2 sets × 6–8 reps', rest: 180, note: 'Hips back until hamstrings lock, drive hips through.' },
+            { id: 'lowb_sl_press', aliases: ['leg_press', 'lowb_press', 'lower_3', 'single_leg_press'], name: 'Leg Press', heavy: true, work: '2 sets × 8–10 reps', rest: 150, note: 'Full knee flexion without lower-back rounding off pad.' },
+            { id: 'lowb_curl', aliases: ['seated_leg_curl', 'lower_4'], name: 'Seated Leg Curl', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: 'Lean slightly forward at hips for full hamstring stretch.' },
+            { id: 'lowb_ext', aliases: ['lower_leg_extension', 'lower_5'], name: 'Leg Extension', heavy: false, work: '2 sets × 8–10 reps', rest: 90, note: '1s hard pause at top lockout.' },
+            { id: 'lowb_calf', aliases: ['standing_calf_raise', 'lower_6'], name: 'Standing Calf Raise', heavy: false, work: '3 sets × 8–12 reps', rest: 75, note: 'Heavy load, full 2s pause in bottom stretch.' }
           ]
         }
       ];
@@ -2627,14 +2849,21 @@
          3. HYBRID STATE SCHEMA & SAFE LEGACY MIGRATION
          ------------------------------------------------------------------------ */
       var STORAGE_PRIMARY = 'ramadan_spiderverse_v3';
-      var LEGACY_KEYS = ['ahmed_spider_recomp_v1', 'spiderRecompHub_v1'];
+      var LEGACY_KEYS = ['ahmed_spider_recomp_v1', 'spiderRecompHub_v1', 'ramadan_workout_v2'];
 
       var lastObservedTodayKey = getLocalDateKey();
       var activeDateKey = lastObservedTodayKey;
 
+      function normalizeDayId(rawDay) {
+        if (rawDay === 'legs') return 'legs_a';
+        if (rawDay === 'lower') return 'lower_b';
+        return rawDay || 'push';
+      }
+
       function emptyDayLog() {
         return {
           meals: {},
+          warmups: {},
           waterMl: 0,
           habits: { steps: false, tea: false, oil: false },
           weight: null,
@@ -2647,12 +2876,12 @@
       function createFreshState() {
         var bootToday = getLocalDateKey();
         var logs = {};
-        logs[ '2026-10-27' ] = {
-          meals: {}, waterMl: 0, habits: { steps: false, tea: false, oil: false },
+        logs['2026-10-27'] = {
+          meals: {}, warmups: {}, waterMl: 0, habits: { steps: false, tea: false, oil: false },
           weight: 104.4, waistCm: null, notes: 'InBody 770 baseline scan (104.4 kg, 34.0 kg SMM, 42.1% BF)', updatedAt: 1730060000000
         };
-        logs[ bootToday ] = {
-          meals: {}, waterMl: 0, habits: { steps: false, tea: false, oil: false },
+        logs[bootToday] = {
+          meals: {}, warmups: {}, waterMl: 0, habits: { steps: false, tea: false, oil: false },
           weight: 98.0, waistCm: null, notes: '', updatedAt: 1
         };
 
@@ -2682,7 +2911,7 @@
           cloud: {
             enabled: true,
             engine: 'firestore',
-            docKey: 'ramadan-workout-main',
+            docKey: 'ramadan_main',
             anonAuth: true,
             configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2),
             dirtyOffline: false,
@@ -2735,6 +2964,7 @@
         }
         var d = targetState.dailyLogs[dateKey];
         if (!d.meals || typeof d.meals !== 'object') d.meals = {};
+        if (!d.warmups || typeof d.warmups !== 'object') d.warmups = {};
         if (!d.habits || typeof d.habits !== 'object') d.habits = { steps: false, tea: false, oil: false };
         if (typeof d.waterMl !== 'number' || isNaN(d.waterMl)) d.waterMl = 0;
         if (typeof d.notes !== 'string') d.notes = '';
@@ -2801,8 +3031,10 @@
               var locTs = locDay ? (Number(locDay.updatedAt) || 0) : -1;
 
               if (!locDay || incTs > locTs) {
+                var mergedWarmups = Object.assign({}, (locDay && locDay.warmups) || {}, incDay.warmups || {});
                 target.dailyLogs[dk] = {
                   meals: Object.assign({}, incDay.meals || {}),
+                  warmups: mergedWarmups,
                   waterMl: Number(incDay.waterMl) || 0,
                   habits: Object.assign({ steps: false, tea: false, oil: false }, incDay.habits || {}),
                   weight: (incDay.weight !== null && incDay.weight !== undefined && incDay.weight !== '') ? Number(incDay.weight) : (locDay ? locDay.weight : null),
@@ -2811,6 +3043,14 @@
                   updatedAt: incTs
                 };
                 changed = true;
+              } else if (incDay.warmups && typeof incDay.warmups === 'object') {
+                locDay.warmups = locDay.warmups || {};
+                Object.keys(incDay.warmups).forEach(function (wk) {
+                  if (incDay.warmups[wk] && !locDay.warmups[wk]) {
+                    locDay.warmups[wk] = true;
+                    changed = true;
+                  }
+                });
               }
             });
           }
@@ -2963,6 +3203,7 @@
           state.cloud = Object.assign({}, state.cloud, savedV3.cloud);
         }
       }
+      state.prefs.activeDay = normalizeDayId(state.prefs.activeDay);
 
       function saveLocalOnly() {
         try {
@@ -2979,7 +3220,8 @@
         return Object.keys(s.dailyLogs || {}).some(function (dk) {
           if (dk === '2026-10-27') return false;
           var d = s.dailyLogs[dk];
-          return d && (d.waterMl > 0 || Object.keys(d.meals || {}).some(function (m) { return d.meals[m]; }) || (d.notes && d.notes.trim().length > 0));
+          var hasWarmup = d && d.warmups && Object.keys(d.warmups).some(function (w) { return d.warmups[w]; });
+          return d && (hasWarmup || d.waterMl > 0 || Object.keys(d.meals || {}).some(function (m) { return d.meals[m]; }) || (d.notes && d.notes.trim().length > 0));
         });
       }
 
@@ -3339,7 +3581,7 @@
         if (dock) dock.classList.toggle('running', timerState.running);
         if (modeBtn && modeTxt) {
           modeBtn.classList.toggle('silent-active', Boolean(state.prefs.silentVibrate));
-          modeTxt.textContent = state.prefs.silentVibrate ? '📳 Silent Mode Vibrate' : '🔔 Sound + Vibrate';
+          modeTxt.textContent = state.prefs.silentVibrate ? '📳 Silent Vibrate' : '🔔 Sound + Vibrate';
         }
       }
 
@@ -3489,7 +3731,7 @@
             p: meal.boostP,
             c: meal.boostC,
             f: meal.boostF,
-            items: meal.boostItems || meal.items
+            rows: meal.boostRows || meal.rows
           };
         }
         return {
@@ -3497,7 +3739,7 @@
           p: meal.p,
           c: meal.c,
           f: meal.f,
-          items: meal.items
+          rows: meal.rows
         };
       }
 
@@ -3642,8 +3884,13 @@
             var isTrimmed = Boolean(state.prefs.restDayTrim && m.optionalSnack);
             var checked = !isTrimmed && Boolean(dayLog.meals[m.id]);
             var nums = getMealNumbers(m);
-            var itemsHtml = nums.items.map(function (line) {
-              return '<li>' + line + '</li>';
+            var rowsHtml = (nums.rows || []).map(function (r) {
+              return (
+                '<div class="meal-ing-row">' +
+                  '<span class="meal-ing-name">' + r.food + '</span>' +
+                  '<span class="meal-ing-portion">' + r.portion + '</span>' +
+                '</div>'
+              );
             }).join('');
 
             return (
@@ -3653,10 +3900,10 @@
                     '<span class="comic-check">✓</span>' +
                     '<span class="meal-heading">' + m.name + (isTrimmed ? ' (Rest Day Trimmed)' : '') + '</span>' +
                   '</span>' +
-                  '<span class="comic-tag"><span class="num">' + (isTrimmed ? '0' : nums.kcal) + ' kcal</span></span>' +
+                  '<span class="comic-tag"><span class="num">' + (isTrimmed ? '0' : (m.optionalSnack ? ('≤ ' + nums.kcal) : nums.kcal)) + ' kcal</span></span>' +
                 '</button>' +
-                '<ul class="meal-items">' + itemsHtml + '</ul>' +
-                '<div class="meal-foot">' +
+                '<div class="meal-table">' + rowsHtml + '</div>' +
+                '<div class="meal-swap-strip">' +
                   '<span class="num"><strong>' + nums.p + 'g P</strong> • ' + nums.c + 'g C • ' + nums.f + 'g F</span>' +
                   '<span>' + m.swap + '</span>' +
                 '</div>' +
@@ -3845,7 +4092,7 @@
       }
 
       /* ------------------------------------------------------------------------
-         9. TAB 2 — 🕷️ GYM (STEPPERS, PR DETECTION & DATED SET LOGGING)
+         9. TAB 2 — 🕷️ GYM (SINGLE WARM-UP CARD + MAIN SETS + GOOGLE "G" SEARCH)
          ------------------------------------------------------------------------ */
       function formatRestBadge(sec) {
         if (sec % 60 === 0) return (sec / 60) + ':00';
@@ -3855,6 +4102,7 @@
       }
 
       function renderGymSection() {
+        state.prefs.activeDay = normalizeDayId(state.prefs.activeDay);
         var strip = document.getElementById('day-selector-strip');
         if (strip) {
           strip.innerHTML = WORKOUT_DAYS.map(function (d) {
@@ -3877,12 +4125,49 @@
 
         document.getElementById('active-day-title').textContent = dayObj.label;
         document.getElementById('active-day-focus').textContent = dayObj.focus;
-        document.getElementById('active-day-finisher').textContent = dayObj.finisher;
-        document.getElementById('active-day-count').textContent = dayObj.exercises.length + ' exercises';
+        document.getElementById('active-day-finisher').textContent = dayObj.summaryNote;
+        document.getElementById('active-day-count').textContent = dayObj.exercises.length + ' main lifts';
 
+        // 1. Render Single Start-of-Day Warm-Up Card (Synced per Date & Firebase)
+        var dayLog = ensureDayLog(state, activeDateKey);
+        var warmupDone = Boolean(dayLog.warmups && dayLog.warmups[dayObj.id]);
+        var warmupSlot = document.getElementById('day-warmup-slot');
+        if (warmupSlot && dayObj.warmup) {
+          warmupSlot.innerHTML =
+            '<section class="warmup-card' + (warmupDone ? ' done' : '') + '" aria-label="' + dayObj.label + ' Warm-Up">' +
+              '<div class="warmup-top-row">' +
+                '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+                  '<span class="comic-tag cyan"><span>Opening Warm-Up</span></span>' +
+                  '<strong style="font-size:0.95rem;">' + dayObj.label + ' Prep (' + activeDateKey + ')</strong>' +
+                '</div>' +
+                '<button type="button" class="warmup-check-btn" data-warmup-toggle="' + dayObj.id + '">' +
+                  '<span class="comic-check" style="width:22px;height:22px;font-size:0.8rem;">✓</span>' +
+                  '<span>' + (warmupDone ? 'Warm-up done' : 'Mark warm-up done') + '</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="warmup-steps-grid">' +
+                '<div class="warmup-step-box">' +
+                  '<div>' +
+                    '<div style="font-size:0.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;">1. Mobility (2 min)</div>' +
+                    '<div style="font-weight:700;margin-top:2px;">' + dayObj.warmup.mobility + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="warmup-step-box">' +
+                  '<div style="min-width:0;">' +
+                    '<div style="font-size:0.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;">2. Progressive Ramp-Up</div>' +
+                    '<div style="font-weight:800;margin-top:2px;">' + dayObj.warmup.rampLift + '</div>' +
+                    '<div class="sub-caption" style="font-size:0.76rem;">' + dayObj.warmup.rampDetail + '</div>' +
+                  '</div>' +
+                  buildGoogleIconLink(dayObj.warmup.rampLift) +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        }
+
+        // 2. Render Main Working Set Exercise Cards (Zero Warm-Up Repetition, Clean "Heavy" Text, Google "G" Icon)
         var grid = document.getElementById('workout-cards-grid');
         if (grid) {
-          grid.innerHTML = dayObj.exercises.map(function (ex) {
+          grid.innerHTML = dayObj.exercises.map(function (ex, idx) {
             var rec = ensureLiftRec(state, ex.id);
             var hasPR = Number(rec.max) > 0;
             var recentFive = rec.history.slice(-5).reverse();
@@ -3911,18 +4196,20 @@
               '<article class="lift-card' + (entryOnActiveDate ? ' logged-on-date' : '') + '" id="card-' + ex.id + '">' +
                 '<div>' +
                   '<div class="lift-head">' +
-                    '<h3 class="lift-name">' + ex.name + '</h3>' +
+                    '<div class="lift-title-cluster">' +
+                      '<h3 class="lift-name"><span class="num" style="color:var(--muted);margin-right:4px;">' + (idx + 1) + '.</span>' + ex.name + '</h3>' +
+                      buildGoogleIconLink(ex.name) +
+                    '</div>' +
                     '<div style="display:flex; gap:5px; align-items:center; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">' +
                       (entryOnActiveDate ? '<span class="comic-tag green"><span>✓ Logged</span></span>' : '') +
-                      (ex.heavy ? '<span class="comic-tag heavy"><span>💪 Heavy</span></span>' : '') +
+                      (ex.heavy ? '<span class="comic-tag heavy"><span>Heavy</span></span>' : '') +
                       '<span class="comic-tag pr-yellow" id="pr-badge-' + ex.id + '" style="' + (hasPR ? '' : 'display:none;') + '">' +
                         '<span class="num" id="pr-badge-txt-' + ex.id + '">🕷️ PR ' + rec.max + 'kg</span>' +
                       '</span>' +
                     '</div>' +
                   '</div>' +
                   '<div class="lift-specs">' +
-                    '<span class="spec-chip">Warm-up: <strong>' + ex.warmup + '</strong></span>' +
-                    '<span class="spec-chip">Work: <strong>' + ex.work + '</strong></span>' +
+                    '<span class="spec-chip">Main Sets: <strong>' + ex.work + '</strong></span>' +
                     '<span class="spec-chip">Rest: <strong>' + formatRestBadge(ex.rest) + '</strong></span>' +
                   '</div>' +
                 '</div>' +
@@ -3944,7 +4231,7 @@
                     '<input type="number" id="rep-' + ex.id + '" data-ex="' + ex.id + '" data-field="reps" inputmode="numeric" step="1" min="0" placeholder="reps" value="' + (rec.reps !== '' ? rec.reps : '') + '" />' +
                   '</div>' +
                   '<div class="lift-field pr-box">' +
-                    '<label for="max-' + ex.id + '">Max / PR (kg)</label>' +
+                    '<label for="max-' + ex.id + '">Max Weight / PR (kg)</label>' +
                     '<input type="number" id="max-' + ex.id + '" data-ex="' + ex.id + '" data-field="max" inputmode="decimal" step="0.5" min="0" placeholder="PR kg" value="' + (rec.max !== '' ? rec.max : '') + '" />' +
                   '</div>' +
                 '</div>' +
@@ -3965,6 +4252,22 @@
               '</article>'
             );
           }).join('');
+        }
+
+        // 3. Render Daily Finisher Card
+        var finisherSlot = document.getElementById('day-finisher-slot');
+        if (finisherSlot) {
+          var fItems = (dayObj.finisherItems || []).map(function (fi) {
+            return '<span class="spec-chip"><strong>' + fi + '</strong></span>';
+          }).join('');
+          finisherSlot.innerHTML =
+            '<section class="finisher-card" aria-label="Daily Finisher">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<strong style="font-size:0.9rem;">Daily Finisher</strong>' +
+                '<span class="sub-caption" style="font-size:0.75rem;">Core &amp; Conditioning</span>' +
+              '</div>' +
+              '<div class="finisher-pills">' + fItems + '</div>' +
+            '</section>';
         }
 
         var gymNotes = document.getElementById('gym-notes-area');
@@ -4110,9 +4413,15 @@
         return cnt;
       }
 
-      function buildSVGLineChart(points, strokeColor, emptyText) {
-        if (!points || points.length === 0) {
-          return '<div class="sub-caption" style="padding:26px 8px; text-align:center;">' + (emptyText || 'Log entries to draw your curve.') + '</div>';
+      function countWarmupsDoneOnDate(dateKey) {
+        var dl = state.dailyLogs[dateKey];
+        if (!dl || !dl.warmups) return 0;
+        return Object.keys(dl.warmups).filter(function (k) { return Boolean(dl.warmups[k]); }).length;
+      }
+
+      function buildSVGLineChart(points, strokeColor, emptyMessage) {
+        if (!points || !points.length) {
+          return '<div class="sub-caption" style="text-align:center; padding:24px 8px;">' + emptyMessage + '</div>';
         }
 
         var w = 480;
@@ -4234,7 +4543,7 @@
 
             var mealsDone = Object.keys(dl.meals || {}).filter(function (k) { return dl.meals[k]; }).length;
             var waterHit = (Number(dl.waterMl) || 0) >= 2500;
-            var liftsHit = countExercisesLoggedOnDate(dk) > 0;
+            var liftsHit = countExercisesLoggedOnDate(dk) > 0 || countWarmupsDoneOnDate(dk) > 0;
 
             cells.push(
               '<button type="button" class="adh-day-btn num' + (dk === activeDateKey ? ' selected' : '') + '" data-jump-date="' + dk + '" title="' + dk + '">' +
@@ -4365,8 +4674,10 @@
             }
           });
           var liftCnt = countExercisesLoggedOnDate(dk);
+          var warmList = dl.warmups ? Object.keys(dl.warmups).filter(function (w) { return dl.warmups[w]; }) : [];
+          var warmBit = warmList.length ? (' | Warm-up: ' + warmList.join(',')) : '';
           var noteBit = dl.notes && dl.notes.trim() ? (' | Note: ' + dl.notes.trim()) : '';
-          lines.push('- ' + dk + ': ' + mCount + '/6 meals (' + kcalSum + ' kcal) | Water ' + dl.waterMl + ' ml | Steps ' + (dl.habits && dl.habits.steps ? 'Yes' : 'No') + ' | Lifts logged: ' + liftCnt + noteBit);
+          lines.push('- ' + dk + ': ' + mCount + '/6 meals (' + kcalSum + ' kcal) | Water ' + dl.waterMl + ' ml | Steps ' + (dl.habits && dl.habits.steps ? 'Yes' : 'No') + warmBit + ' | Lifts logged: ' + liftCnt + noteBit);
         }
 
         lines.push('');
@@ -4462,11 +4773,11 @@
           btn.classList.add('syncing');
         } else if (statusKey === 'queued') {
           dot.textContent = '🟡';
-          txt.textContent = 'Queued Offline';
+          txt.textContent = 'Queued';
           btn.classList.add('queued');
         } else {
           dot.textContent = '⚪';
-          txt.textContent = 'Local Offline';
+          txt.textContent = 'Offline';
         }
 
         if (detail && detailMessage) {
@@ -4476,7 +4787,7 @@
 
       function populateCloudModalFields() {
         document.getElementById('fb-engine-select').value = state.cloud.engine || 'firestore';
-        document.getElementById('fb-doc-key').value = state.cloud.docKey || 'ramadan-workout-main';
+        document.getElementById('fb-doc-key').value = state.cloud.docKey || 'ramadan_main';
         document.getElementById('fb-anon-auth').checked = Boolean(state.cloud.anonAuth);
         document.getElementById('fb-config-textarea').value = state.cloud.configJson || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
       }
@@ -4714,11 +5025,13 @@
         document.getElementById('confirm-clear-btn').addEventListener('click', function () {
           var dayLog = ensureDayLog(state, activeDateKey);
           dayLog.meals = {};
+          dayLog.warmups = {};
           dayLog.waterMl = 0;
           dayLog.habits = { steps: false, tea: false, oil: false };
           dayLog.updatedAt = Date.now();
           markStateMutated();
           renderFoodSection();
+          renderGymSection();
           renderSnapshotHeader();
           renderProgressSection();
           refreshExportPreview();
@@ -4758,11 +5071,33 @@
           var btn = e.target.closest('[data-day]');
           if (!btn) return;
           state.prefs.activeDay = btn.getAttribute('data-day');
-          saveLocalOnly();
+          state.prefs.prefsUpdatedAt = Date.now();
+          markStateMutated();
           renderGymSection();
         });
 
-        // Gym exercise inputs, +/-2.5 steppers & Log & Rest
+        // Start-of-Day Warm-Up completion toggle + Google icon stopPropagation
+        document.getElementById('day-warmup-slot').addEventListener('click', function (e) {
+          var gLink = e.target.closest('[data-google-search]');
+          if (gLink) {
+            e.stopPropagation();
+            return;
+          }
+          var wBtn = e.target.closest('[data-warmup-toggle]');
+          if (!wBtn) return;
+          fireMicroSwitchHaptic();
+          var dayKey = wBtn.getAttribute('data-warmup-toggle');
+          var dayLog = ensureDayLog(state, activeDateKey);
+          dayLog.warmups[dayKey] = !dayLog.warmups[dayKey];
+          dayLog.updatedAt = Date.now();
+          markStateMutated();
+          renderGymSection();
+          renderProgressSection();
+          refreshExportPreview();
+          showToast(dayLog.warmups[dayKey] ? ('Warm-up logged for ' + activeDateKey) : 'Warm-up unchecked');
+        });
+
+        // Gym exercise inputs, +/-2.5 steppers, Google "G" instant search & Log & Rest
         var gymGrid = document.getElementById('workout-cards-grid');
         gymGrid.addEventListener('input', function (e) {
           var inp = e.target;
@@ -4783,6 +5118,11 @@
         });
 
         gymGrid.addEventListener('click', function (e) {
+          var gLink = e.target.closest('[data-google-search]');
+          if (gLink) {
+            e.stopPropagation();
+            return;
+          }
           var stepBtn = e.target.closest('[data-step-ex]');
           if (stepBtn) {
             fireMicroSwitchHaptic();
@@ -4895,19 +5235,6 @@
           });
         });
 
-        document.getElementById('timer-test-btn').addEventListener('click', function () {
-          fireMicroSwitchHaptic();
-          unlockAudio();
-          fireRestCompleteAlert(true);
-          showToast(state.prefs.silentVibrate ? '📳 Testing Silent Mode Vibrate + Edge Pulse' : '🔔 Testing Gym Bell + Buzz + Vibrate');
-        });
-
-        document.getElementById('modal-test-alert-btn').addEventListener('click', function () {
-          fireMicroSwitchHaptic();
-          unlockAudio();
-          fireRestCompleteAlert(true);
-        });
-
         // Progress tab interactions (14-day jump & exercise selector)
         document.getElementById('adherence-strip').addEventListener('click', function (e) {
           var cell = e.target.closest('[data-jump-date]');
@@ -4932,7 +5259,7 @@
         document.getElementById('fb-reset-default-btn').addEventListener('click', function () {
           document.getElementById('fb-config-textarea').value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
           document.getElementById('fb-engine-select').value = 'firestore';
-          document.getElementById('fb-doc-key').value = 'ramadan-workout-main';
+          document.getElementById('fb-doc-key').value = 'ramadan_main';
           showToast('Restored shahendawramadan config JSON');
         });
         document.getElementById('fb-save-connect-btn').addEventListener('click', function () {
@@ -4949,7 +5276,7 @@
           }
           state.cloud.configJson = rawJson;
           state.cloud.engine = document.getElementById('fb-engine-select').value || 'firestore';
-          state.cloud.docKey = (document.getElementById('fb-doc-key').value || 'ramadan-workout-main').trim();
+          state.cloud.docKey = (document.getElementById('fb-doc-key').value || 'ramadan_main').trim();
           state.cloud.anonAuth = Boolean(document.getElementById('fb-anon-auth').checked);
           state.cloud.enabled = true;
           saveLocalOnly();
@@ -4980,7 +5307,7 @@
         // Export & Backups
         document.getElementById('copy-coach-btn').addEventListener('click', function () {
           refreshExportPreview();
-          copyToClipboard(buildCoachSummaryText(), '🔥 Coaching update copied');
+          copyToClipboard(buildCoachSummaryText(), '⚡ Summary copied for AI Coach');
         });
 
         document.getElementById('download-json-btn').addEventListener('click', function () {
@@ -5157,16 +5484,16 @@
         if (!activeApp) await connectFirebase();
         if (!activeApp) return;
 
-        const docKey = (st.cloud.docKey || 'ramadan-workout-main').replace(/[.#$/[\]]/g, '_');
+        const docKey = (st.cloud.docKey || 'ramadan_main').replace(/[.#$/[\]]/g, '_');
         const payload = JSON.parse(JSON.stringify(buildCloudPayload(st)));
 
         if (st.cloud.engine === 'rtdb') {
           const db = mods.dbMod.getDatabase(activeApp);
-          const dbRef = mods.dbMod.ref(db, `ramadan_workouts/${docKey}`);
+          const dbRef = mods.dbMod.ref(db, `ramadan_workout_sync/${docKey}`);
           await mods.dbMod.set(dbRef, payload);
         } else {
           const fs = mods.fsMod.getFirestore(activeApp);
-          const docRef = mods.fsMod.doc(fs, 'ramadan_workouts', docKey);
+          const docRef = mods.fsMod.doc(fs, 'ramadan_workout_sync', docKey);
           await mods.fsMod.setDoc(docRef, payload, { merge: true });
         }
 
@@ -5226,14 +5553,14 @@
         }
         activeApp = mods.appMod.initializeApp(cfg, 'ramadanSyncApp');
 
-        const docKey = (st.cloud.docKey || 'ramadan-workout-main').replace(/[.#$/[\]]/g, '_');
+        const docKey = (st.cloud.docKey || 'ramadan_main').replace(/[.#$/[\]]/g, '_');
 
         if (st.cloud.engine === 'rtdb') {
           if (!cfg.databaseURL) {
             cfg.databaseURL = `https://${cfg.projectId}-default-rtdb.firebaseio.com`;
           }
           const db = mods.dbMod.getDatabase(activeApp, cfg.databaseURL);
-          const dbRef = mods.dbMod.ref(db, `ramadan_workouts/${docKey}`);
+          const dbRef = mods.dbMod.ref(db, `ramadan_workout_sync/${docKey}`);
 
           const snap = await mods.dbMod.get(dbRef);
           if (!snap.exists()) {
@@ -5253,7 +5580,7 @@
           });
         } else {
           const fs = mods.fsMod.getFirestore(activeApp);
-          const docRef = mods.fsMod.doc(fs, 'ramadan_workouts', docKey);
+          const docRef = mods.fsMod.doc(fs, 'ramadan_workout_sync', docKey);
 
           let firstSnap;
           try {
@@ -5269,8 +5596,13 @@
             }
           }
 
-          // Safe First-Sync Migration: NEVER overwrite local data with an empty cloud doc
+          // Safe First-Sync Migration: also check legacy collection path once if new path is empty
           if (!firstSnap.exists()) {
+            try {
+              const legacyRef = mods.fsMod.doc(fs, 'ramadan_workouts', 'ramadan-workout-main');
+              const legacySnap = await mods.fsMod.getDoc(legacyRef);
+              if (legacySnap.exists()) core.applyIncomingCloudDoc(legacySnap.data());
+            } catch (e) {}
             await pushLocalToCloud();
           } else {
             core.applyIncomingCloudDoc(firstSnap.data());
